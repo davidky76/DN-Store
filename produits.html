@@ -18,7 +18,12 @@
           <!-- DROITE : actions -->
           <div class="header-action">
             <a href="produits.html">Produits</a>
-            <button id="btn-search-open" aria-label="Rechercher">🔍</button>
+            <button id="btn-search-open" type="button" class="btn-search" aria-label="Rechercher">
+              <svg class="icon-search" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+              </svg>
+            </button>
             <div style="display: flex; gap: 15px;">
               <a href="wishlist.html" style="text-decoration: none;">🤍 <span id="wishlist-count">0</span></a>
               <a href="panier.html">🛒 <span id="panier-count">0.00</span> - <span id="panier-total">0 $</span></a>
@@ -31,7 +36,12 @@
           <div class="search-bar">
             <form id="form-recherche">
               <input type="search" id="site-search" name="q" placeholder="Rechercher un polo, jeans, Rolex...">
-              <button type="submit">&#128269;</button>
+              <button type="submit" style="border: 2px solid #111;">
+                <svg class="icon-search" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                </svg>
+              </button>
             </form>
             <div id="resultats-live"></div>
           </div>
@@ -92,13 +102,11 @@
                             <span class="ancien-prix">12 $ / 28 000 CDF</span>
                             <span class="nouveau-prix">8 $ / 18 400 CDF</span>
                           </div>
-                        <button class="add-to-cart" data-id="polo-de-marque" data-nom="POLO de marque" data-prix="8" data-img="imgs/polo1.jpg">Ajouter au panier</button>
-                        <a href="produit.html?id=polo-de-marque" id="polo-de-marque">Voir les détails</a>
+                        <a href="produit.html?id=polo-de-marque" id="polo-de-marque" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="polo-de-marque" data-nom="Polo de marque" data-prix="8" data-img="imgs/polo1.jpg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                         </button>
-                        
                     </article>
 
                     <article class="product-cart" id="polo-1977" data-categorie="femme">
@@ -111,8 +119,7 @@
                             <span class="ancien-prix">12 $ / 28 000 CDF</span>
                             <span class="nouveau-prix">8 $ / 18 400 CDF</span>
                           </div>
-                        <button class="add-to-cart" data-id="polo-1977" data-nom="polo 1977" data-prix="8" data-img="imgs/polo2.jpg">Ajouter au panier</button>
-                        <a href="produit.html?id=polo-1977" id="polo-1977">Voir les détails</a>
+                        <a href="produit.html?id=polo-1977" id="polo-1977" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="polo-1977" data-nom="polo 1977" data-prix="8" data-img="imgs/polo2.jpg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -130,8 +137,7 @@
                             <span class="ancien-prix">12 $ / 28 000 CDF</span>
                             <span class="nouveau-prix">8 $ / 18 400 CDF</span>
                           </div>
-                        <button class="add-to-cart" data-id="polo-nike" data-nom="polo nike" data-prix="8" data-img="imgs/polo-lv.jpeg">Ajouter au panier</button>
-                        <a href="produit.html?id=polo-nike" id="polo-nike">Voir les détails</a>
+                        <a href="produit.html?id=polo-nike" id="polo-nike" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="polo-nike" data-nom="polo nike" data-prix="8" data-img="imgs/polo-lv.jpeg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -155,8 +161,7 @@
                         <h3>Tricot-Sorf</h3>
                         <p>tricots Sorf en fil, accompagne votre style en cravate</p>
                         <h3> 12 $ / 27 000 CDF</h3>
-                        <button class="add-to-cart" data-id="tricot-sorf" data-nom="tricot-sorf" data-prix="12" data-img="imgs/tricot1.jpg">Ajouter au panier</button>
-                        <a href="produit.html?id=tricot-sorf" id="tricot-sorf">Voir les détails</a>
+                        <a href="produit.html?id=tricot-sorf" id="tricot-sorf" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="tricot-sorf" data-nom="tricot-sorf" data-prix="12" data-img="imgs/tricot1.jpg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -168,8 +173,7 @@
                         <h3>Tricot-Greats</h3>
                         <p>tricots Greats en tissus, accompagne votre style peu importe l'atmosphECHE & PLUIEre</p>
                         <h3> 15 $ / 35 000 CDF</h3>
-                        <button class="add-to-cart" data-id="tricots-great" data-nom="tricots-great" data-prix="15" data-img="imgs/tricot2.jpg">Ajouter au panier</button>
-                        <a href="produit.html?id=tricots-great" id="tricots-great">Voir les détails</a>
+                        <a href="produit.html?id=tricots-great" id="tricots-great" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="tricots-great" data-nom="tricots-great" data-prix="15" data-img="imgs/tricot2.jpg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -181,8 +185,7 @@
                         <h3>Tricot en fils</h3>
                         <p>tricots en fil, accompagne votre style en cravate</p>
                         <h3> 12 $ / 27 000 CDF</h3>
-                        <button class="add-to-cart" data-id="tricot-fil" data-nom="tricot en fil" data-prix="12" data-img="imgs/tricot-but.jpg">Ajouter au panier</button>
-                        <a href="produit.html?id=tricot-fil" id="tricot-fil">Voir les détails</a>
+                        <a href="produit.html?id=tricot-fil" id="tricot-fil" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="tricot-fil" data-nom="tricot en fil" data-prix="12" data-img="imgs/tricot-but.jpg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -194,8 +197,7 @@
                         <h3>Tricots-Brad</h3>
                         <p>tricots Brad en tissus lourd, accompagne n'importe quel style</p>
                         <h3> 15 $ / 35 000 CDF</h3>
-                        <button class="add-to-cart" data-id="tricots-brad" data-nom="tricots-brad" data-prix="15" data-img="imgs/femme.jpeg">Ajouter au panier</button>
-                        <a href="produit.html?id=tricots-brad" id="tricots-brad">Voir les détails</a>
+                        <a href="produit.html?id=tricots-brad" id="tricots-brad" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="tricots-brad" data-nom="tricots-brad" data-prix="15" data-img="imgs/femme.jpeg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -206,8 +208,7 @@
                         <h3>Tricot LV</h3>
                         <p>tricots LV en fil, de tre bonne qualité</p>
                         <h3> 13 $ / 29 000 CDF</h3>
-                        <button class="add-to-cart" data-id="tricot-LV" data-nom="tricot-LV" data-prix="12" data-img="imgs/trlv.jpeg">Ajouter au panier</button>
-                        <a href="produit.html?id=tricot-LV" id="tricot-LV">Voir les détails</a>
+                        <a href="produit.html?id=tricot-LV" id="tricot-LV" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="tricot-LV" data-nom="tricot-LV" data-prix="12" data-img="imgs/trlv.jpeg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -225,41 +226,37 @@
                 </div>
                 <p class="category-desc">L'essentiel de vos dressing : T-shirt premium, chemises soignées et polos iconique. Des basiques qui relECHE & PLUIEvent n'importe quelle tenue.</p>
               </div>
-  <div class="products-grid"> 
+                <div class="products-grid"> 
+                  <article class="product-cart" id="jeans-marque" data-categorie="homme"> 
+                    <img src="imgs/chem1.jpg" alt="chemise jean"> 
+                      <h3>Jeans-marque</h3> 
+                      <p>Chemises jeans tissus jean, exelent pour touts habillement</p> 
+                      <h3>12 $ / 27 000 CDF</h3> 
+                      <a href="produit.html?id=jeans-marque" id="jeans-marque" class="btn-voir">Voir les détails / Choisir...</a> 
+                    <button type="button" class="btn-heart" data-wish-id="jeans-marque" data-nom="Jeans-marque" data-prix="12" data-img="imgs/chem1.jpg">
+                      <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                      <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                    </button>
+                  </article> 
 
-    <article class="product-cart" id="jeans-marque" data-categorie="homme"> 
-      <img src="imgs/chem1.jpg" alt="chemise jean"> 
-      <h3>Jeans-marque</h3> 
-      <p>Chemises jeans tissus jean, exelent pour touts habillement</p> 
-      <h3>12 $ / 27 000 CDF</h3> 
-      <button class="add-to-cart" data-id="jeans-marque" data-nom="Jeans-marque" data-prix="12" data-img="imgs/chem1.jpg">Ajouter au panier</button> 
-      <a href="produit.html?id=jeans-marque" id="jeans-marque">Voir les détails</a> 
-      <button type="button" class="btn-heart" data-wish-id="jeans-marque" data-nom="Jeans-marque" data-prix="12" data-img="imgs/chem1.jpg">
-        <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
-        <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
-      </button>
-    </article> 
-
-    <article class="product-cart" id="canava" data-categorie="femme"> 
-      <img src="imgs/chem2.jpg" alt="chemise Canava"> 
-      <h3>Canava</h3> 
-      <p>Caneva tissus rafia, assure votre résponsabilités en un regard</p> 
-      <h3>12 $ / 27 000 CDF</h3> 
-        <button class="add-to-cart" data-id="canava" data-nom="Canava" data-prix="12" data-img="imgs/chem2.jpg">Ajouter au panier</button> 
-        <a href="produit.html?id=canava" id="canava">Voir les détails</a> 
-        <button type="button" class="btn-heart" data-wish-id="canava" data-nom="Canava" data-prix="12" data-img="imgs/chem2.jpg">
-          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
-          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
-        </button>
-    </article> 
+                  <article class="product-cart" id="canava" data-categorie="femme"> 
+                    <img src="imgs/chem2.jpg" alt="chemise Canava"> 
+                    <h3>Canava</h3> 
+                    <p>Caneva tissus rafia, assure votre résponsabilités en un regard</p> 
+                    <h3>12 $ / 27 000 CDF</h3>
+                      <a href="produit.html?id=canava" id="canava" class="btn-voir">Voir les détails / Choisir...</a> 
+                      <button type="button" class="btn-heart" data-wish-id="canava" data-nom="Canava" data-prix="12" data-img="imgs/chem2.jpg">
+                        <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                      </button>
+                  </article> 
 
     <article class="product-cart" id="g-star-marque" data-categorie="homme"> 
       <img src="imgs/chem3.jpg" alt="chemise G-star"> 
       <h3>G-star-marque</h3> 
       <p>chemise en tissus lourd, accompagne n'importe quel style surtout quand ça va avec les chaussures</p> 
       <h3>10 $ / 23 000 CDF</h3> 
-        <button class="add-to-cart" data-id="g-star-marque" data-nom="G-star-marque" data-prix="10" data-img="imgs/chem3.jpg">Ajouter au panier</button> 
-        <a href="produit.html?id=g-star-marque" id="g-star-marque">Voir les détails</a> 
+        <a href="produit.html?id=g-star-marque" id="g-star-marque" class="btn-voir">Voir les détails / Choisir...</a> 
         <button type="button" class="btn-heart" data-wish-id="g-star-marque" data-nom="G-star-marque" data-prix="10" data-img="imgs/chem3.jpg">
           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -283,8 +280,7 @@
                         <h3>Jeans grec</h3>
                         <p>decouvrez la qualité et la frechêur de nos pantalon</p>
                         <h3> 12 $ / 27 000 CDF</h3>
-                        <button data-id="jeans-grec" class="add-to-cart" data-nom="Jeans grec" data-prix="12" data-img="imgs/pat1.jpg">Ajouter au panier</button>
-                        <a href="produit.html?id=jeans-grec" id="jeans-grec">Voir les détails</a>
+                        <a href="produit.html?id=jeans-grec" id="jeans-grec" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="jeans-grec data-nom="Jeans grec" data-prix="12" data-img="imgs/pat1.jpg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -296,8 +292,7 @@
                         <h3>G-star</h3>
                         <p>Jeans proprement dit avec un tissus éxceptionnel</p>
                         <h3> 15 $ / 35 000 CDF</h3>
-                        <button data-id="g-star" class="add-to-cart" data-nom="G-star" data-prix="15" data-img="imgs/chem12.jpeg">Ajouter au panier</button>
-                        <a href="produit.html?id=g-star" id="g-star">Voir les détails</a>
+                        <a href="produit.html?id=g-star" id="g-star" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="g-star" data-nom="G-star" data-prix="15" data-img="imgs/chem12.jpeg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -309,8 +304,7 @@
                         <h3>Ralf</h3>
                         <p>Votre habillement impose le respect avec nos pantallons</p>
                         <h3> 15 $ / 35 000 CDF</h3>
-                        <button class="add-to-cart" data-id="ralf" data-nom="Ralf" data-prix="10" data-img="imgs/giesta.jpg">Ajouter au panier</button>
-                        <a href="produit.html?id=ralf" id="ralf">Voir les détails</a>
+                        <a href="produit.html?id=ralf" id="ralf" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="ralf" data-nom="Ralf" data-prix="10" data-img="imgs/giesta.jpg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -333,8 +327,7 @@
                         <h3>Veste complet</h3>
                         <p>decouvrez la qualité et la frechêur de nos costumes accombagner des sacs</p>
                         <h3> 35 $ / 80 500 CDF</h3>
-                        <button class="add-to-cart" data-id="veste-complet" data-nom="Veste complet" data-prix="35" data-img="imgs/veste1.webp">Ajouter au panier</button>
-                        <a href="produit.html?id=veste-complet" id="veste-complet">Voir les détails</a>
+                        <a href="produit.html?id=veste-complet" id="veste-complet" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="veste-complet" data-nom="Veste complet" data-prix="35" data-img="imgs/veste1.webp">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -346,8 +339,8 @@
                         <h3>QATAR</h3>
                         <p>Completer votre habiellent avec une veste Quatar pour une bonne finnitions</p>
                         <h3> 15 $ / 35 000 CDF</h3>
-                        <button class="add-to-cart" data-id="quatar" data-nom="Quatar" data-prix="15" data-img="imgs/silhouettes3.jpg">Ajouter au panier</button>
-                        <a href="produit.html?id=quatar" id="quatar">Voir les détails</a>
+                    
+                        <a href="produit.html?id=quatar" id="quatar" class="btn-voir">Voir les détails / Choisir...</a>
                         <button type="button" class="btn-heart" data-wish-id="quatar" data-nom="Quatar" data-prix="15" data-img="imgs/silhouettes3.jpg">
                           <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
                           <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
@@ -371,7 +364,7 @@
                         <h3>Chaussures fermer</h3>
                         <p>Sneakers, mocassins et derbies. Semelle confort, cuir et toiles de qualité  pour marcher, travailler et sortir sans compromis.</p>
                         <h3> DE 10$ à 35$</h3>
-                        <a href="produit.html?id=chaussures-fermer" id="chaussures-fermer">Voir les chaussures fermer</a>
+                        <a href="produit.html?id=chaussures-fermer" id="chaussures-fermer" class="btn-voir">Voir les chaussures fermer</a>
                     </article>
 
                     <article class="product-cart" id="sandals" data-categorie="standard">
@@ -379,9 +372,8 @@
                         <h3>Sandals</h3>
                         <p>Respirantes, légères et robustes: Pour la maison, la ville ou un promenade. Style décontracté avec maintien parfait.</p>
                         <h3>DE 10$ à 35$</h3>
-                        <a href="produit.html?id=sandals" id="sandals">Voir les sandals</a>
+                        <a href="produit.html?id=sandals" id="sandals" class="btn-voir">Voir les sandals</a>
                     </article>
-
                 </div>
             </section>
 
@@ -396,16 +388,16 @@
                 <div class="products-grid">
                     <article class="product-cart" id="chapeau" data-categorie="standard">
                         <img src="imgs/chap1.jpg" alt="accessoires1">
-                        <h3>Chapeau, Cagoule...</h3>
+                        <h3>Chapeau, Cagoule, Sacs...</h3>
                         <p>Casquets bobs et chapeaux street. La touche final qui protège du soleil et signe de votre look en une seconde.</p>
-                        <a href="produit.html?id=chapeau" id="chapeau">Voir les détails</a>
+                        <a href="produit.html?id=chapeau" id="chapeau" class="btn-voir">Voir les détails / Choisir...</a>
                     </article>
 
                     <article class="product-cart" id="bracelet-chenette" data-categorie="standard">
                         <img src="imgs/bracelet1.jpg" alt="accessoires2">
                         <h3>Cravates, Montre Rolex / Hublot ...<h3>
                         <p>Completez votre habiellement avec un des accessoires pour finnaliser votre style</p>
-                        <a href="produit.html?id=bracelet-chenette" id="bracelet-chenette">Voir les détails</a>
+                        <a href="produit.html?id=bracelet-chenette" id="bracelet-chenette" class="btn-voir">Voir les détails / Choisir...</a>
                     </article>
                 </div>
             </section>
@@ -523,28 +515,6 @@ if(window.location.pathname.includes('produits.html')){
       h.textContent = `RÉSULTATS POUR "${q}"`;
       zone.prepend(h);
     }
-
-    // 2. Filtre les produits
-    let trouve = 0;
-    document.querySelectorAll('.product-cart').forEach(card=>{
-      let btn = card.querySelector('.add-to-cart');
-      let nom = (btn?.dataset?.nom || card.textContent || "").toLowerCase();
-      if(nom.includes(qLower)){ card.style.display=''; trouve++; }
-      else { card.style.display='none'; }
-    });
-
-    // 3. Cache les sections vides
-    document.querySelectorAll('.products-category, section, .product-category').forEach(sec=>{
-      let cartes = sec.querySelectorAll('.product-cart');
-      if(cartes.length===0) return;
-      let visibles = [...cartes].filter(c=>c.style.display!=='none').length;
-      sec.style.display = visibles===0 ? 'none' : '';
-    });
-
-    if(trouve===0){
-      document.getElementById('resultat-header').textContent = `Aucun résultat pour "${q}"`;
-    }
-
     if(input) input.value = q;
   }
 }
@@ -581,7 +551,7 @@ if(btnOpen && overlay){
 
   // Messages d'accueil pro par catégorie
   const messages = {
-    femme: "COLLECTION FEMME • Élégance, confort et tendance. Des pièces choisies pour révéler votre style au quotidien à Goma.",
+    femme: "COLLECTION FEMME • Élégance, confort et tendance. Des pièces choisies pour révéler votre style au quotidien à Butembo.",
     homme: "COLLECTION HOMME • Style affirmé, coupes modernes et finitions premium. L'essentiel pour un homme distingué.",
     enfant: "COLLECTION ENFANT • Confort, couleur et résistance. Des tenues qui suivent vos enfants partout.",
     standard: "COLLECTION STANDARD • Unisexe, intemporel et accessible. Les basiques qui vont à tout le monde."
@@ -639,45 +609,144 @@ if(btnOpen && overlay){
   if(activeLi) activeLi.classList.add('active');
 })();
 
-// --- SAUVEGARDE AUTO DE LA POSITION - VERSION FINALE ---
-// Plus besoin de onclick, ça sauvegarde tout seul
+// --- FILTRE RECHERCHE SEPARE : ?search=polo ---
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const q = (params.get('search') || params.get('q') || params.get('recherche') || '').toLowerCase().trim();
+  if(!q) return;
 
-// Quand tu cliques sur n'importe quel lien dans une carte produit
-document.querySelectorAll('.product-cart a').forEach(link => {
-  link.addEventListener('click', () => {
-    let card = link.closest('.product-cart');
-    if(card && card.id){
-      localStorage.setItem('dn_last_product', card.id);
-      console.log("Position sauvée:", card.id); // pour vérifier dans F12
+  function filtrer(){
+    document.body.classList.add('en-recherche');
+
+    let header = document.getElementById('resultat-header');
+    if(!header){
+      header = document.createElement('div');
+      header.id = 'resultat-header';
+      const zone = document.querySelector('.generall-p') || document.body;
+      zone.prepend(header);
     }
-  });
-});
+    header.style.display = 'block';
 
-function faireLeScroll(){
-  const lastId = localStorage.getItem('dn_last_product');
-  if(!lastId) return;
-  
-  const el = document.getElementById(lastId);
-  console.log("On cherche:", lastId, "trouvé?", el);
-  
-  if(el){
-    setTimeout(()=>{
-      el.scrollIntoView({behavior:'smooth', block:'center'});
-      el.style.outline = '2px solid #111';
-      el.style.outlineOffset = '6px';
-      setTimeout(()=> el.style.outline = 'none', 2500);
-    }, 500);
-    localStorage.removeItem('dn_last_product');
+    let trouve = 0;
+    document.querySelectorAll('.product-cart').forEach(card => {
+      // ON CHERCHE DANS LE TEXTE, PAS DANS data-categorie
+      const texte = card.textContent.toLowerCase();
+      if(texte.includes(q)){
+        card.style.display = '';
+        trouve++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    // On cache les sections vides, comme ton ancien code
+    document.querySelectorAll('.products-category').forEach(sec => {
+      const visibles = [...sec.querySelectorAll('.product-cart')].filter(c => c.style.display !== 'none').length;
+      sec.style.display = visibles === 0 ? 'none' : '';
+    });
+
+    header.innerHTML = trouve === 0
+      ? 'Aucun résultat pour "' + q + '" 😔'
+      : 'Résultats pour "' + q + '" : ' + trouve + ' produit(s)';
   }
+
+  // On attend que ton render() ait créé les cartes
+  window.addEventListener('load', () => setTimeout(filtrer, 300));
+  setTimeout(filtrer, 500);
+})();
+
+</script>
+
+<!--Script pour le scroll de la page après chargement-->
+<script>
+// --- SCROLL PRO FINAL : seulement si on vient de cliquer Continuer ---
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
 }
 
-// load + pageshow pour gérer le bouton retour du téléphone
-window.addEventListener('load', faireLeScroll);
-window.addEventListener('pageshow', faireLeScroll);
+window.addEventListener('load', () => {
+  // 1. On regarde si on a VRAIMENT cliqué sur Continuer mes achats
+  const doitScroller = sessionStorage.getItem('dn_retour_demande') === '1';
+
+  // 2. On efface le petit mot TOUT DE SUITE, avant même de scroller
+  sessionStorage.removeItem('dn_retour_demande');
+
+  // 3. Si on n'a PAS cliqué sur Continuer, on ne scrolle PAS.
+  // On efface tout ce qui pourrait nous ramener, et on reste en haut.
+  if (!doitScroller) {
+    localStorage.removeItem('dn_last_product');
+    history.replaceState(null, '', 'produits.html');
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  // 4. Si on a cliqué sur Continuer, là oui, on scrolle 1 seule fois
+  setTimeout(() => {
+    const idAncre = window.location.hash.replace('#', '');
+    const lastId = idAncre || localStorage.getItem('dn_last_product');
+    if (!lastId) return;
+
+    const carte = document.getElementById(lastId);
+    if (!carte) return;
+
+    carte.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    carte.style.outline = '2px solid #e63946';
+    carte.style.outlineOffset = '4px';
+    setTimeout(() => { carte.style.outline = ''; }, 2000);
+
+    // 5. On nettoie tout après le scroll, pour que le prochain rechargement reste en haut
+    localStorage.removeItem('dn_last_product');
+    history.replaceState(null, '', 'produits.html');
+  }, 400);
+});
+</script>
+<script>
+// 1. On dit au navigateur : "c'est toi qui gères le retour, pas moi"
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'auto';
+}
+
+// 2. Quand on clique sur un produit, on note où on était, dans le petit cahier
+document.addEventListener('click', (e) => {
+  const lien = e.target.closest('a[href*="produit.html"]');
+  if (lien) {
+    sessionStorage.setItem('dn_scroll_produits', window.scrollY);
+  }
+});
+
+// 3. Quand on revient sur produits.html, on attend que les produits soient chargés, puis on y retourne
+window.addEventListener('load', () => {
+  const sauve = sessionStorage.getItem('dn_scroll_produits');
+  if (sauve) {
+    // On attend un petit peu que produits-dynamique.js ait fini de mettre les robes
+    setTimeout(() => {
+      window.scrollTo(0, parseInt(sauve, 10));
+      sessionStorage.removeItem('dn_scroll_produits');
+    }, 300);
+  }
+});
+</script>
+      <script src="produits-dynamique.js"></script>
+
+      <!--petit script pour la touche retour de ransurence du retour dans ume page existante-->
+      <script>
+      function goBack(){
+        // S'il y a une page avant, on y retourne
+        if(window.history.length > 1){
+          window.history.back();
+        } else {
+          // Sinon, on va sur l'accueil, on ne laisse jamais l'utilisateur bloqué
+          window.location.href = 'index.html';
+        }
+      }
       </script>
       <div class="nav-fleches">
-        <button onclick="history.back()" title="Retour">🔙</button>
+          <button onclick="goBack()" title="Retour" aria-label="Retour">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+            <span>Retour</span>
+          </button>
       </div>
-      <script src="produits-dynamique.js"></script>
     </body>
 </html>

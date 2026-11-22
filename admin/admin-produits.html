@@ -34,8 +34,8 @@
     </header>
 
     <section class="grid-2" style="grid-template-columns: 380px 1fr; align-items:start">
-      <!-- FORMULAIRE -->
-      <div class="box">
+      <!-- FORMULAIRE URL -->
+      <div class="box" id="boxForm">
         <h3 id="titreForm" style="padding: 4px;">+ Ajouter un produit</h3>
         <form id="formProduit" class="form-prod">
           <label>Photo du produit</label>
@@ -43,13 +43,13 @@
           <img id="previewPhoto" class="preview" style="display:none">
           <small style="color:#888">Ou colle un lien photo : </small>
           <input type="text" id="photoUrl" placeholder="imgs/chaussure1.jpg ou https://...">
-          <label>Photo 2 - autre angle</label>
+          <label>Photo 2 - détail</label>
           <input type="file" id="photoInput2" accept="image/*">
           <img id="previewPhoto2" class="preview" style="display:none">
           <small style="color:#888">Ou colle un lien photo 2 :</small>
           <input type="text" id="photoUrl2" placeholder="imgs/chaussure2.jpg ou https://...">
 
-          <label>Photo 3 - détail / dos</label>
+          <label>Photo 3 - détail</label>
           <input type="file" id="photoInput3" accept="image/*">
           <img id="previewPhoto3" class="preview" style="display:none">
           <small style="color:#888">Ou colle un lien photo 3 :</small>
@@ -77,9 +77,9 @@
           <select id="genre" required style="padding: 11px;border: 1px solid #ddd;border-radius: 10px;width: 100%;">
             <option value="">-- Pour qui ?</option>
             <option value="femme">👩 Femme</option>
-            <option value="femme">🧑 Homme</option>
-            <option value="femme">👦 Enfant</option>
-            <option value="femme">👥 Standard - Pour tout le monde</option>
+            <option value="homme">🧑 Homme</option>
+            <option value="enfant">👦 Enfant</option>
+            <option value="standard">👥 Standard - Pour tout le monde</option>
           </select>
 
           <label>Nom du produit *</label>
@@ -102,6 +102,11 @@
             <label><input type="checkbox" name="couleur" value="Bleu"> Bleu</label>
             <label><input type="checkbox" name="couleur" value="Vert"> Vert</label>
             <label><input type="checkbox" name="couleur" value="Marron"> Marron</label>
+            <label><input type="checkbox" name="couleur" value="Choco"> Choco</label>
+            <label><input type="checkbox" name="couleur" value="Beige"> Beige</label>
+            <label><input type="checkbox" name="couleur" value="Gris"> Gris</label>
+            <label><input type="checkbox" name="couleur" value="Jaune"> Jaune</label>
+            <label><input type="checkbox" name="couleur" value="Rose"> Rose</label>
           </div>
 
           <label>Stock *</label>
@@ -116,7 +121,7 @@
       </div>
 
       <!-- LISTE fc -->
-      <div class="box">
+      <div class="box" id="boxListe">
         <div class="box-head">
           <h3>Liste des produits</h3>
           <div>

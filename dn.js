@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let current = window.scrollY;
     
     if (current > 120 && current > lastScroll) {
-      // on descend -> on cache
+      // on descend -> on cache le Header et on remonte le button
       topHeader.classList.add('header-hidden');
     } else {
       // on remonte -> on montre

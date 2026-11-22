@@ -6,16 +6,16 @@ function saveCommandes(liste){ localStorage.setItem('dn_commandes', JSON.stringi
 // Données démo une seule fois, pour tester $
 if(!localStorage.getItem('dn_init')){
   localStorage.setItem('dn_produits', JSON.stringify([
-    {id:1, nom:"Nike Air Max", prix:45000, stock:12},
-    {id:2, nom:"Adidas Samba", prix:38000, stock:3},
-    {id:3, nom:"Puma RS-X", prix:52000, stock:0},
-    {id:4, nom:"New Balance 550", prix:48000, stock:8}
+    {id:1, nom:"Nike Air Max", prix:45, stock:12},
+    {id:2, nom:"Adidas Samba", prix:38, stock:3},
+    {id:3, nom:"Puma RS-X", prix:52, stock:0},
+    {id:4, nom:"New Balance 550", prix:48, stock:8}
   ]));
   localStorage.setItem('dn_commandes', JSON.stringify([
-    {id:101, client:"David Kyaswa", produit:"Nike Air Max", total:45000, etat:"Livrée"},
-    {id:102, client:"Sarah M.", produit:"Adidas Samba", total:38000, etat:"Reçue"},
-    {id:103, client:"Chris B.", produit:"Puma RS-X", total:52000, etat:"En préparation"},
-    {id:104, client:"Sarah M.", produit:"New Balance 550", total:48000, etat:"Expédiée"}
+    {id:101, client:"Kyaswa", produit:"Nike Air Max", total:45, etat:"Livrée"},
+    {id:102, client:"Sarah M.", produit:"Adidas Samba", total:38, etat:"Reçue"},
+    {id:103, client:"Chris B.", produit:"Puma RS-X", total:52, etat:"En préparation"},
+    {id:104, client:"Sarah M.", produit:"New Balance 550", total:48, etat:"Expédiée"}
   ]));
   localStorage.setItem('dn_init','1');
 }

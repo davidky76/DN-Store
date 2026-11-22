@@ -2,7 +2,7 @@
 
 body{
   margin: 0;
-  padding-top: 80px ;
+  padding-top: 70px ;
   overflow-x: hidden;
   background: linear-gradient(150deg,#667eea 0%,#ffffff 30%, #667eea 60%, #e4e4c0 100%);
 }
@@ -87,17 +87,10 @@ img {
   top: 0; right: 0; left: 0;
 }
 
-.top-header .logo{
-  text-decoration: none;
-  color: black;
-  font-size: 10px;
-  font-weight: bold;
-}
-
 #logo-principale{ 
   width: 50px; 
   height: auto;
-  padding: 3px;
+  padding: 0;
   margin-bottom: 0;
   margin-top: 3px;
 }
@@ -170,26 +163,28 @@ img {
 
 .annonce a{color: #ffffff; text-decoration: underline;}
 
-/* MODE RECHERCHE : on ne garde que header + produits + footer */
+/* MODE RECHERCHE : on cache TOUT, sauf la grille de résultats */
 body.en-recherche .annonce,
-body.en-recherche #section1-p .titre-page,
-body.en-recherche #section1-p > p,
 body.en-recherche .hero,
 body.en-recherche .banniere-pub,
 body.en-recherche .nos-tricots,
-body.en-recherche .categories-home, 
-body.en-recherche footer,
-body.en-recherche #nouveaute{
-  display: none !important;
+body.en-recherche .categories-home,
+body.en-recherche #nouveaute,
+body.en-recherche #section1-p .titre-page,
+body.en-recherche #section1-p > p,
+body.en-recherche footer{
+  display:none;
 }
 
-body.en-recherche .general1-p{
+body.en-recherche .generall-p{
   height: 250px;
 }
+
 body.en-recherche .product-cart img{
   width: 100%;
-  height: auto;
+  height: 350px;
 }
+
 
 /* Le bandeau de résultats propre */
 #resultat-header {
@@ -203,7 +198,7 @@ body.en-recherche .product-cart img{
   font-weight: bold;
   letter-spacing: 0.5px;
 }
-body.en-recherche #resultat-header { display: block; }
+/*body.en-recherche #resultat-header { display: block; }*/
 /*fin de l'en-tete*/
 
 
@@ -707,7 +702,6 @@ main .category.accessoires{/*nos accessoire*/
   .wish-info{ flex:1; }
   .btns{ display:flex; gap:8px; flex-wrap:wrap; }
   .btns a, .btns button{ padding:8px 12px; border-radius:8px; border:none; cursor:pointer; text-decoration:none; font-size:14px; }
-  .btn-noir{ background:#111; color:white; }
   .btn-blanc{ background:#f5f5f5; color:#111; }
   .H-wish{position: fixed !important; left: 0; right: 0; top: 0;}
 
@@ -795,7 +789,7 @@ main .category.accessoires{/*nos accessoire*/
 /* la grille qui aligne tout à la même hauteur */
 .products-grid{
   display: flex;
-  gap: 14px;
+  gap: 10px;
   overflow-x: auto;
   align-items: stretch; /* très important */
   padding-bottom: 10px;
@@ -805,10 +799,11 @@ main .category.accessoires{/*nos accessoire*/
   flex: 0 0 72%;
   max-width: 260px;
   min-width: 200px;
-  min-height: 420px; /* toutes les cartes feront au moins 420px */
+  min-height: auto; /* toutes les cartes feront au moins 420px */
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 5px;
   background: white;
   border-radius: 15px;
   padding: 12px;
@@ -819,7 +814,7 @@ main .category.accessoires{/*nos accessoire*/
 
 .product-cart{
   position: relative;
-  padding-bottom: 50px;
+  padding: 10px;
 }
 
 /* toutes les images même hauteur */
@@ -828,22 +823,24 @@ main .category.accessoires{/*nos accessoire*/
   height: 315px; /* au lieu de auto */
   object-fit: cover; /* coupe l'image proprement */
   border-radius: 10px;
+  margin-bottom: 4px;
   background: #f5f5f5;
 }
 
 /* pour que le texte ne pousse pas la carte */
 .product-cart p{
-  min-height: 38px; /* 2 lignes de texte toujours */
+  min-height: auto; /* 2 lignes de texte toujours */
   font-size: 13px;
-  margin: 6px 0;
+  margin: 3px 0;
   font-size: 13px;
   color: #666;
+  line-height: 1.3;;
 }
 
 .product-cart h3{
     font-size: 16px;
     color: #000 !important;
-    margin: 8px 0 2px 0;
+    margin: 4px 0;
 }
 
 .product-cart h3:last-of-type{
@@ -851,31 +848,27 @@ main .category.accessoires{/*nos accessoire*/
     font-size: 18px;
 }
 
-.add-to-cart{
-    background: #111;
-    color: white;
-    border: none;
-    padding: 15px;
-    border-radius: 20px;
-    cursor: pointer;
-    margin-top: 10px;
-    font-size: 12px;
-    transition: all 0.3s ease;
+.btn-voir{
+  display: block;
+  background: #1a1a2e;
+  color: #fff !important;
+  margin-top: 5px;
+  text-align: center;
+  padding: 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  width: 75%;
+}
+.product-cart .desc{
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.add-to-cart:hover{
-    background-color: #4f23ff;
-}
-
-.product-cart a{
-    display: block;
-    margin-top: 12px;
-    font-size: 12px;
-    color: #4f23ff;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 6px;
-}
 
 .presentation{
     background: linear-gradient(135deg, #111 0%, #4f23ff 100%);
@@ -948,7 +941,8 @@ main .category.accessoires{/*nos accessoire*/
 
 .nav-fleches{
   position: fixed;
-  top: 90px;
+  /* Comme l'iPhone : on respecte la petite barre en haut du téléphone */
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
   left: 15px;
   right: 15px;
   display: flex;
@@ -956,24 +950,48 @@ main .category.accessoires{/*nos accessoire*/
   pointer-events: none;
   z-index: 999;
 }
+
+
 .nav-fleches button{
   pointer-events: all;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(0, 0, 0, 0.9);
-  color: white;
-  font-size: 20px;
+  /* Taille iPhone : 44px minimum pour le doigt, c'est la règle d'Apple */
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  /* Le verre dépoli de l'iPhone */
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+
+  /* La couleur bleue iPhone */
+  color: #007AFF;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-.nav-fleches button:active{
-  transform: scale(0.9);
+
+  /* L'ombre douce, pas l'ombre noire dure que tu as là */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease; background: 0.15s ease;
 }
 
-#polos, #tricots, #hauts, #bas, #costumes, #chaussures, #accessiores, #nouveaute{
-  scroll-margin-top: 50px;
+.nav-fleches button:active{
+  transform: scale(0.92);
+  background: rgba(235, 235, 235, 0.85);
+}
+
+.nav-fleches button svg{
+  width: 20px;
+  height: 20px;
+  /* On ne met pas de fill, c'est le trait qui fait le chevron */
+  flex-shrink: 0;
 }
 
 /* la carte devient une référence pour placer le coeur */
@@ -1007,6 +1025,31 @@ main .category.accessoires{/*nos accessoire*/
 }
 .btn-heart.liked .heart-outline{ display:none; }
 .btn-heart.liked .heart-filled{ display:block !important; }
+
+.btn-search{
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+
+.btn-search .icon-search{
+  width: 22px;
+  height: 22px;
+  stroke: #111;
+  transition: 0.2s;
+}
+
+/* Petit effet pro comme le cœur quand tu passes dessus */
+.btn-search:hover .icon-search{
+  stroke: #e63946;
+  transform: scale(1.08);
+}
 
 
 /* HEADER DE CATEGORIE PRO - DN STORE */
@@ -1235,10 +1278,7 @@ main .produitdispo{
 
 /* 9 RENSPONSIVE (adaptation au differentes tailles d'écran) */
 @media (min-width: 781px){
-  .product-cart{
-    flex: 0 0 32%;
-  }
-
+  
 .general1{
     height: 500px;
 }
@@ -1297,7 +1337,7 @@ main section .h2s .livraison-box .livreur{
   }
   .products-grid{
     grid-template-columns: repeat(4, 1fr) !important;
-    gap: 20px !important;
+    gap: 10 !important;
     display: flex !important;
   }
   body.en-recherche .products-grid{
@@ -1414,7 +1454,7 @@ main section .h2s .livraison-box .livreur{
   .products-grid{
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important; /* 2 cartes côte à côte sur tel */
-    gap: 10px !important;
+    gap: 8px !important;
     padding: 10px !important;
   }
   .product-cart{
@@ -1431,14 +1471,6 @@ main section .h2s .livraison-box .livreur{
   body.en-recherche .product-cart{
     width: 90% !important;
     max-width: 340px !important; /* grosse carte lisible sur petit écran */
-  }
-  
-  /* FLECHES PLUS DISCRETES SUR MOBILE */
-  
-  .nav-fleches button{
-    width: 40px !important;
-    height: 40px !important;
-    background: rgba(73, 73, 73, 0.4);
   }
 
   .produit-ecom{
@@ -1466,7 +1498,6 @@ main section .h2s .livraison-box .livreur{
   flex-wrap: nowrap !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
-  gap: 12px !important;
   justify-content: flex-start !important;
   padding-bottom: 20px !important;
   scroll-snap-type: x mandatory;

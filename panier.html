@@ -200,8 +200,24 @@ function retourAchats(){
 // lance au chargement
 document.addEventListener('DOMContentLoaded', refreshPanierUI);
 </script>
-<div class="nav-fleches">
-  <button onclick="history.back()" title="Retour">🔙</button>
-</div>
+<script>
+      function goBack(){
+        // S'il y a une page avant, on y retourne
+        if(window.history.length > 1){
+          window.history.back();
+        } else {
+          // Sinon, on va sur l'accueil, on ne laisse jamais l'utilisateur bloqué
+          window.location.href = 'index.html';
+        }
+      }
+      </script>
+      <div class="nav-fleches">
+          <button onclick="goBack()" title="Retour" aria-label="Retour">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+            <span>Retour</span>
+          </button>
+      </div>
 </body>
 </html>

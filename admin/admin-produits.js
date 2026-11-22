@@ -1,15 +1,46 @@
+ // Compresse une photo : max 800px, qualité 70% -> passe de 3Mo à ~80Ko
+function compresserImage(file, callback){
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 800;
+      let w = img.width, h = img.height;
+      if(w > max || h > max){
+        const ratio = Math.min(max / w, max / h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      // jpeg 0.7 = petite taille mais toujours belle pour DN-Store
+      callback(canvas.toDataURL('image/jpeg', 0.7));
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+
+ 
+ 
  function brancherPhoto(num){
   const inputFile = document.getElementById(num === 1 ? 'photoInput' : 'photoInput' + num);
   const inputUrl = document.getElementById(num === 1 ? 'photoUrl' : 'photoUrl' + num);
   const preview = document.getElementById(num === 1 ? 'previewPhoto' : 'previewPhoto' + num);
   if(!inputFile) return;
   inputFile.addEventListener('change', e => {
-    const file = e.target.files[0];
-    if(!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => { preview.src = ev.target.result; preview.style.display = 'block'; if(inputUrl) inputUrl.value = ev.target.result; };
-    reader.readAsDataURL(file);
+  const file = e.target.files[0];
+  if(!file) return;
+
+  // On compresse la photo pour ne pas remplir le stockage
+  compresserImage(file, (petiteImage) => {
+    preview.src = petiteImage;
+    preview.style.display = 'block';
+    if(inputUrl) inputUrl.value = petiteImage;
   });
+});
   if(inputUrl) inputUrl.addEventListener('input', () => { preview.src = inputUrl.value; preview.style.display = inputUrl.value ? 'block' : 'none'; });
 }
 brancherPhoto(1); brancherPhoto(2); brancherPhoto(3); brancherPhoto(4);
@@ -25,7 +56,27 @@ function getPhoto(num){
 
 // DN-STORE - ADMIN PRODUITS - communique avec admin.html taille via dn_produits $
 function getProduits(){ return JSON.parse(localStorage.getItem('dn_produits') || '[]'); }
-function saveProduits(l){ localStorage.setItem('dn_produits', JSON.stringify(l)); }
+function saveProduits(liste){
+  try {
+    localStorage.setItem('dn_produits', JSON.stringify(liste));
+  } catch(e) {
+    if(e.name === 'QuotaExceededError'){
+      alert("Stockage plein ! Tes photos sont trop lourdes. Je sauve sans les grosses photos en data: , utilise plutôt des liens ou des petits fichiers.");
+      // On sauve une version allégée : on enlève les photos en data: trop lourdes
+      const allege = liste.map(p => ({
+        ...p,
+        photo: p.photo && p.photo.startsWith('data:') ? "" : p.photo,
+        photo2: p.photo2 && p.photo2.startsWith('data:') ? "" : p.photo2,
+        photo3: p.photo3 && p.photo3.startsWith('data:') ? "" : p.photo3,
+        photo4: p.photo4 && p.photo4.startsWith('data:') ? "" : p.photo4,
+        images: (p.images || []).map(im => im.startsWith('data:') ? "" : im).filter(Boolean)
+      }));
+      localStorage.setItem('dn_produits', JSON.stringify(allege));
+    } else {
+      throw e;
+    }
+  }
+}
 
 let idEnCours = null;
 let filtreActuel = "tous";
@@ -63,12 +114,36 @@ form.addEventListener('submit', (e)=>{
   const stock = Number(document.getElementById('stock').value);
   const description = document.getElementById('description').value.trim();
   const photoUrl = document.getElementById('photoUrl').value.trim();
-  const photo = getPhoto(1);
-  const images = [getPhoto(1), getPhoto(2), getPhoto(3), getPhoto(4)].filter(p => p !== '');
+  const ancienProduit = idEnCours ? getProduits().find(x => x.id === idEnCours) : null;
+  const anciennesImages = ancienProduit ? (ancienProduit.images || [ancienProduit.photo, ancienProduit.photo2, ancienProduit.photo3, ancienProduit.photo4]) : [];
+  //Si pas de nouvelles photos, on garde l'ancienne
+  const photo = getPhoto(1) || anciennesImages[0] || "";
+  const images = [
+    getPhoto(1) || anciennesImages[0] || "",
+    getPhoto(2) || anciennesImages[1] || "", 
+    getPhoto(3) || anciennesImages[2] || "",
+    getPhoto(4) || anciennesImages[3] || "",
+  ].filter(p => p !== '');
 
   if(!nom || !prix || stock < 0){ alert("Remplis nom, prix et stock"); return; }
 
   let produits = getProduits();
+
+ // === VALIDATION - on lit directement ce qui est coché à l'écran ===
+const nbTaillesCochees = document.querySelectorAll('#tailles input:checked').length;
+const nbCouleursCochees = document.querySelectorAll('input[name="couleur"]:checked').length;
+
+if(categorie !== "Accessoires" && nbTaillesCochees === 0){
+  alert("Mr, choisis au moins une taille avant d'enregistrer !");
+  return;
+}
+if(categorie !== "Accessoires" && nbCouleursCochees === 0){
+  alert("Mr, choisis au moins une couleur avant d'enregistrer !");
+  return;
+}
+// === FIN VALIDATION ===
+
+
   if(idEnCours){
     produits = produits.map(p => p.id === idEnCours ? {...p, categorie, genre, nom, prix, stock, description, photo, images, tailles:getTaillesCochees(), couleurs:getCouleursCochees()} : p);
     idEnCours = null;
@@ -77,11 +152,26 @@ form.addEventListener('submit', (e)=>{
   } else {
     produits.push({id: Date.now(), categorie, genre, nom, prix, stock, description, photo, images, tailles:getTaillesCochees(), couleurs:getCouleursCochees()});
   }
+ 
   saveProduits(produits);
   form.reset();
+
+  
   afficherTaillesPourSection(""); //on vide les tailles
-  preview.style.display = 'none';
-  photoBase64 = "";
+  // On cache les 4 aperçus, pas seulement la Photo 1
+['previewPhoto','previewPhoto2','previewPhoto3','previewPhoto4'].forEach(id => {
+  const img = document.getElementById(id);
+  if(img){ img.src = ""; img.style.display = 'none'; }
+});
+photoBase64 = "";
+
+// On vide aussi les 4 boutons "Choisir un fichier"
+['photoInput','photoInput2','photoInput3','photoInput4'].forEach(id => {
+  const f = document.getElementById(id);
+  if(f) f.value = "";
+});
+
+idEnCours = null;
   afficherProduits();
   alert("Produit enregistré ! Va voir ton Dashboard, il a déjà changé.");
 });
@@ -133,8 +223,35 @@ function modifierProduit(id){
   document.getElementById('nom').value = p.nom;
   document.getElementById('prix').value = p.prix;
   document.getElementById('stock').value = p.stock;
+  document.getElementById('genre').value = p.genre;
   document.getElementById('description').value = p.description || "";
-  document.getElementById('photoUrl').value = p.photo.startsWith('data:') ? "" : p.photo;
+  // On récupère les 4 photos, soit dans photo/photo2..., soit dans images[]
+const ph1 = p.photo || (p.images && p.images[0]) || "";
+const ph2 = p.photo2 || (p.images && p.images[1]) || "";
+const ph3 = p.photo3 || (p.images && p.images[2]) || "";
+const ph4 = p.photo4 || (p.images && p.images[3]) || "";
+
+// Si c'est un data: trop long, on ne le met pas dans le champ texte, juste en aperçu
+document.getElementById('photoUrl').value  = ph1.startsWith('data:') ? "" : ph1;
+document.getElementById('photoUrl2').value = ph2.startsWith('data:') ? "" : ph2;
+document.getElementById('photoUrl3').value = ph3.startsWith('data:') ? "" : ph3;
+document.getElementById('photoUrl4').value = ph4.startsWith('data:') ? "" : ph4;
+
+// On affiche les 4 aperçus
+const previews = [
+  ['previewPhoto', ph1],
+  ['previewPhoto2', ph2],
+  ['previewPhoto3', ph3],
+  ['previewPhoto4', ph4],
+];
+previews.forEach(([id, src]) => {
+  const img = document.getElementById(id);
+  if(img){
+    if(src){ img.src = src; img.style.display = 'block'; }
+    else { img.style.display = 'none'; }
+  }
+});
+
   // On affiche d'abord les bonnes tailles pour sa section, puis on coche
   afficherTaillesPourSection(p.categorie, p.tailles || []);
   document.getElementById('categorie').value = p.categorie;
@@ -188,7 +305,7 @@ document.getElementById('filtreSection').addEventListener('change', e=>{
 
 
 
-// TAILLES PAR SECTION - DN-STORE
+// TAILLES PAR SECTION - DN-STORE btnAnnuler
 const TAILLES_PAR_SECTION = {
   "Nos polos": ["XS","S","M","L","XL","XXL","XXXL"],
   "Nos tricots": ["S","M","L","XL","XXL"],
@@ -218,6 +335,62 @@ function getTaillesCochees(){
 document.getElementById('categorie').addEventListener('change', (e)=>{
   afficherTaillesPourSection(e.target.value);
 });
+// BOUTON ANNULER - quand on annule une modification, on nettoie TOUT
+document.getElementById('btnAnnuler').addEventListener('click', () => {
+  form.reset();
+  idEnCours = null;
+
+  // 1. On cache les 4 aperçus
+  ['previewPhoto','previewPhoto2','previewPhoto3','previewPhoto4'].forEach(id => {
+    const img = document.getElementById(id);
+    if(img){ img.src = ""; img.style.display = 'none'; }
+  });
+  photoBase64 = "";
+
+  // 2. On vide les 4 "Choisir un fichier"
+  ['photoInput','photoInput2','photoInput3','photoInput4'].forEach(id => {
+    const f = document.getElementById(id);
+    if(f) f.value = "";
+  });
+
+  // 3. On vide les tailles et les couleurs
+  afficherTaillesPourSection("");
+  document.querySelectorAll('input[name="couleur"]').forEach(i => i.checked = false);
+  document.querySelectorAll('input[name="taille"]').forEach(i => i.checked = false);
+
+  // 4. On remet le titre normal et on cache le bouton Annuler
+  document.getElementById('titreForm').textContent = "Ajouter un produit";
+  document.getElementById('btnAnnuler').style.display = 'none';
+
+  window.scrollTo({top:0, behavior:'smooth'});
+});
   
+
+
+
+
+
+// Sur mobile < 900px : quand on tape dans la recherche, on cache le formulaire
+const champRecherche = document.getElementById('searchProduit');
+const boxForm = document.getElementById('boxForm');
+
+if (champRecherche && boxForm) {
+  champRecherche.addEventListener('input', () => {
+    const enTrainDeChercher = champRecherche.value.trim() !== '';
+    const surMobile = window.innerWidth < 900;
+
+    if (enTrainDeChercher && surMobile) {
+      boxForm.classList.add('cache-pour-recherche');
+    } else {
+      boxForm.classList.remove('cache-pour-recherche');
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 900) {
+      boxForm.classList.remove('cache-pour-recherche');
+    }
+  });
+}
 
 afficherProduits();
