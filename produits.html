@@ -92,57 +92,7 @@
                 <p class="category-desc">Des polos en coton premium, coupe réguliECHE & PLUIEre et finitions soignées. Idéal pour le quotidien, le bureau ou vos sorties à Butembo. Choisissez votre marque, couleur et taille.</p>
               </div>
                 <div class="products-grid">
-                    <article class="product-cart" id="polo-de-marque" data-categorie="homme">
-                        <img src="imgs/polo1.jpg" alt="polos de marque">
-                        <div class="product-info">
-                            <h3>POLO de marque</h3>
-                            <p>Un polo en fil premium</p>
-                        </div>
-                        <div class="product-price">
-                            <span class="ancien-prix">12 $ / 28 000 CDF</span>
-                            <span class="nouveau-prix">8 $ / 18 400 CDF</span>
-                          </div>
-                        <a href="produit.html?id=polo-de-marque" id="polo-de-marque" class="btn-voir">Voir les détails / Choisir...</a>
-                        <button type="button" class="btn-heart" data-wish-id="polo-de-marque" data-nom="Polo de marque" data-prix="8" data-img="imgs/polo1.jpg">
-                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
-                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
-                        </button>
-                    </article>
-
-                    <article class="product-cart" id="polo-1977" data-categorie="femme">
-                        <img src="imgs/polo2.jpg" alt="polos femme">
-                        <div class="product-info">
-                            <h3>Polo 1977</h3>
-                            <p class="desc">Un polo parfais d'un tissus premium</p>
-                        </div>
-                        <div class="product-price">
-                            <span class="ancien-prix">12 $ / 28 000 CDF</span>
-                            <span class="nouveau-prix">8 $ / 18 400 CDF</span>
-                          </div>
-                        <a href="produit.html?id=polo-1977" id="polo-1977" class="btn-voir">Voir les détails / Choisir...</a>
-                        <button type="button" class="btn-heart" data-wish-id="polo-1977" data-nom="polo 1977" data-prix="8" data-img="imgs/polo2.jpg">
-                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
-                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
-                        </button>
-                    </article>
- 
-
-                    <article class="product-cart" id="polo-nike" data-categorie="homme">
-                        <img src="imgs/polo-lv.jpeg" alt="polos-nike">
-                        <div class="product-info">
-                            <h3>Polo Nike</h3>
-                            <p class="desc">polo en fil prremium</p>
-                        </div>
-                        <div class="product-price">
-                            <span class="ancien-prix">12 $ / 28 000 CDF</span>
-                            <span class="nouveau-prix">8 $ / 18 400 CDF</span>
-                          </div>
-                        <a href="produit.html?id=polo-nike" id="polo-nike" class="btn-voir">Voir les détails / Choisir...</a>
-                        <button type="button" class="btn-heart" data-wish-id="polo-nike" data-nom="polo nike" data-prix="8" data-img="imgs/polo-lv.jpeg">
-                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
-                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
-                        </button>
-                    </article>
+                  
                 </div>
             </section>
 
@@ -465,8 +415,7 @@
   <a href="panier.html" class="nav-item"><span>🛒</span>PANIER <b id="nombre-articles">0</b></a>
   <a href="profil.html" class="nav-item"><span>👤</span>PROFIL</a>
 </div>
-      
-      <script src="script.js"></script>
+
       <script>
         // RECHERCHE DN STORE - VERSION CLEAN
 const tousLesProduits = [
@@ -726,6 +675,8 @@ window.addEventListener('load', () => {
   }
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
       <script src="produits-dynamique.js"></script>
 
       <!--petit script pour la touche retour de ransurence du retour dans ume page existante-->

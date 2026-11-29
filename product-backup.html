@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+    <head>
+        <meta charset="utf-8">
+        <title>Produits - DN Store🛒-</title>
+        <link rel="stylesheet" href="style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+      <header>
+        <div class="top-header">
+          <!-- GAUCHE : logo -->
+          <div class="div1">
+            <a href="index.html"><img src="imgs/Logo-dav.png" alt="Logo" id="logo-principale"></a>
+          </div>
+      
+          <!-- DROITE : actions -->
+          <div class="header-action">
+            <a href="produits.html">Produits</a>
+            <button id="btn-search-open" type="button" class="btn-search" aria-label="Rechercher">
+              <svg class="icon-search" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+              </svg>
+            </button>
+            <div style="display: flex; gap: 15px;">
+              <a href="wishlist.html" style="text-decoration: none;">🤍 <span id="wishlist-count">0</span></a>
+              <a href="panier.html">🛒 <span id="panier-count">0.00</span> - <span id="panier-total">0 $</span></a>
+            </div>
+          </div>
+        </div>
+      
+        <!-- OVERLAY RECHERCHE - CACHÉ AU DÉPART -->
+        <div id="search-overlay">
+          <div class="search-bar">
+            <form id="form-recherche">
+              <input type="search" id="site-search" name="q" placeholder="Rechercher un polo, jeans, Rolex...">
+              <button type="submit" style="border: 2px solid #111;">
+                <svg class="icon-search" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                </svg>
+              </button>
+            </form>
+            <div id="resultats-live"></div>
+          </div>
+          <button id="btn-search-close">✕</button>
+        </div>
+      
+        <!-- le bandeau d'annonce commercial -->
+        <div class="annonce"> 🚀 Livraison standard offerte dès 10$ d'achat ! <a href="#promotion">Profitez-en</a> </div>
+        
+        <div class="general1-p">
+          <div id="section1-p">
+              <p class="titre-page">PRODUITS 🛒</p>
+              <p>Bienvenues dans l'onglet de touts les produits✨.
+                  <br> vous cherchez un produits nos affichez dans nos grilles ?
+                  <br> Ne vous en faites pas envoyer juste le produits rechercher à l'assistante IA 🤖 il vous donnera le donnée du produits 
+              </p>
+          </div>
+
+          <nav class="nav-class1">
+              <ul class="nav-links">
+                  <li class="menu-fem"><a href="produits.html?categorie=femme">Femme</a></li>
+                  <li class="menu-hom"><a href="produits.html?categorie=homme">Homme</a></li>
+                  <li class="menu-enf"><a href="produits.html?categorie=enfant">Enfant</a></li>
+                  <li class="menu-sta"><a href="produits.html?categorie=standard">standard</a></li>
+              </ul>
+          </nav>
+        </div>
+      </header>
+
+        <main>
+            <section class="presentation" id="nouveaute">
+                <!--section presentation-->
+                <span class="badges">NOUVEAUTE DE LA SEMAINE 🔥</span>
+                <h1>Nos  produits disponible de la semaine</h1>
+                <p>Découvrez tous les produits disponibles chez <strong>DN Store</strong></p>
+            </section>
+
+            <!--Catégorie polos-->
+            <section id="polos" class="products-category">
+              <div class="category-head">
+                <div class="category-head-top">
+                  <div>
+                    <span class="cat-kicker">COLLECTION HOMME • ÉDITION 2026</span>
+                    <h2>NOS POLOS</h2>
+                  </div>
+                  <span class="badge-taille">Tailles S - M - L - XL</span>
+                </div>
+                <p class="category-desc">Des polos en coton premium, coupe réguliECHE & PLUIEre et finitions soignées. Idéal pour le quotidien, le bureau ou vos sorties à Butembo. Choisissez votre marque, couleur et taille.</p>
+              </div>
+                <div class="products-grid">
+                  
+                </div>
+            </section>
+
+            <!--Catégory tricots-->
+            <section id="tricots" class="products-category">
+              <div class="category-head">
+                <div class="category-head-top">
+                  <div><span class="cat-kicker">MAILLE PREMIUM • DOUCEUR GARANTIE</span><h2>NOS TRICOTS</h2></div>
+                  <span class="badge-taille">Tailles unique & standard</span>
+                </div>
+                <p class="category-desc">Mailles fines et epaisses, col rond ou col roulé. La chaleur sans le poids, parfait pour vos soirées fraîches et vos looks street élégant.</p>
+              </div>
+                <div class="products-grid">
+                    <article class="product-cart" id="tricot-sorf" data-categorie="homme">
+                        <img src="imgs/tricot1.jpg" alt="tricot simple">
+                        <h3>Tricot-Sorf</h3>
+                        <p>tricots Sorf en fil, accompagne votre style en cravate</p>
+                        <h3> 12 $ / 27 000 CDF</h3>
+                        <a href="produit.html?id=tricot-sorf" id="tricot-sorf" class="btn-voir">Voir les détails / Choisir...</a>
+                        <button type="button" class="btn-heart" data-wish-id="tricot-sorf" data-nom="tricot-sorf" data-prix="12" data-img="imgs/tricot1.jpg">
+                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        </button>
+                    </article>
+
+                    <article class="product-cart" id="tricots-great" data-categorie="enfant">
+                        <img src="imgs/tricot2.jpg" alt="tricot great">
+                        <h3>Tricot-Greats</h3>
+                        <p>tricots Greats en tissus, accompagne votre style peu importe l'atmosphECHE & PLUIEre</p>
+                        <h3> 15 $ / 35 000 CDF</h3>
+                        <a href="produit.html?id=tricots-great" id="tricots-great" class="btn-voir">Voir les détails / Choisir...</a>
+                        <button type="button" class="btn-heart" data-wish-id="tricots-great" data-nom="tricots-great" data-prix="15" data-img="imgs/tricot2.jpg">
+                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        </button>
+                    </article>
+                    
+                    <article class="product-cart" id="tricot-fil" data-categorie="homme">
+                        <img src="imgs/tricot-but.jpg" alt="tricot en fil">
+                        <h3>Tricot en fils</h3>
+                        <p>tricots en fil, accompagne votre style en cravate</p>
+                        <h3> 12 $ / 27 000 CDF</h3>
+                        <a href="produit.html?id=tricot-fil" id="tricot-fil" class="btn-voir">Voir les détails / Choisir...</a>
+                        <button type="button" class="btn-heart" data-wish-id="tricot-fil" data-nom="tricot en fil" data-prix="12" data-img="imgs/tricot-but.jpg">
+                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        </button>
+                    </article>
+
+                    <article class="product-cart" id="tricots-brad" data-categorie="femme">
+                        <img src="imgs/femme.jpeg" alt="tricot simple">
+                        <h3>Tricots-Brad</h3>
+                        <p>tricots Brad en tissus lourd, accompagne n'importe quel style</p>
+                        <h3> 15 $ / 35 000 CDF</h3>
+                        <a href="produit.html?id=tricots-brad" id="tricots-brad" class="btn-voir">Voir les détails / Choisir...</a>
+                        <button type="button" class="btn-heart" data-wish-id="tricots-brad" data-nom="tricots-brad" data-prix="15" data-img="imgs/femme.jpeg">
+                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        </button>
+                    </article>
+                    <article class="product-cart" id="tricot-LV" data-categorie="homme">
+                        <img src="imgs/trlv.jpeg" alt="tricot simple">
+                        <h3>Tricot LV</h3>
+                        <p>tricots LV en fil, de tre bonne qualité</p>
+                        <h3> 13 $ / 29 000 CDF</h3>
+                        <a href="produit.html?id=tricot-LV" id="tricot-LV" class="btn-voir">Voir les détails / Choisir...</a>
+                        <button type="button" class="btn-heart" data-wish-id="tricot-LV" data-nom="tricot-LV" data-prix="12" data-img="imgs/trlv.jpeg">
+                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        </button>
+                    </article>
+                </div>
+            </section>
+
+            <!--Category hauts-->
+            <section id="hauts" class="products-category"> 
+              <div class="category-head">
+                <div class="category-head-top">
+                  <div><span class="cat-kicker">TOPS • ESSENTIELS DU QUOTIDIEN</span><h2>NOS HAUTS</h2></div>
+                  <span class="badge-taille">S - M - L - XL</span>
+                </div>
+                <p class="category-desc">L'essentiel de vos dressing : T-shirt premium, chemises soignées et polos iconique. Des basiques qui relECHE & PLUIEvent n'importe quelle tenue.</p>
+              </div>
+                <div class="products-grid"> 
+                  <article class="product-cart" id="jeans-marque" data-categorie="homme"> 
+                    <img src="imgs/chem1.jpg" alt="chemise jean"> 
+                      <h3>Jeans-marque</h3> 
+                      <p>Chemises jeans tissus jean, exelent pour touts habillement</p> 
+                      <h3>12 $ / 27 000 CDF</h3> 
+                      <a href="produit.html?id=jeans-marque" id="jeans-marque" class="btn-voir">Voir les détails / Choisir...</a> 
+                    <button type="button" class="btn-heart" data-wish-id="jeans-marque" data-nom="Jeans-marque" data-prix="12" data-img="imgs/chem1.jpg">
+                      <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                      <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                    </button>
+                  </article> 
+
+                  <article class="product-cart" id="canava" data-categorie="femme"> 
+                    <img src="imgs/chem2.jpg" alt="chemise Canava"> 
+                    <h3>Canava</h3> 
+                    <p>Caneva tissus rafia, assure votre résponsabilités en un regard</p> 
+                    <h3>12 $ / 27 000 CDF</h3>
+                      <a href="produit.html?id=canava" id="canava" class="btn-voir">Voir les détails / Choisir...</a> 
+                      <button type="button" class="btn-heart" data-wish-id="canava" data-nom="Canava" data-prix="12" data-img="imgs/chem2.jpg">
+                        <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                      </button>
+                  </article> 
+
+    <article class="product-cart" id="g-star-marque" data-categorie="homme"> 
+      <img src="imgs/chem3.jpg" alt="chemise G-star"> 
+      <h3>G-star-marque</h3> 
+      <p>chemise en tissus lourd, accompagne n'importe quel style surtout quand ça va avec les chaussures</p> 
+      <h3>10 $ / 23 000 CDF</h3> 
+        <a href="produit.html?id=g-star-marque" id="g-star-marque" class="btn-voir">Voir les détails / Choisir...</a> 
+        <button type="button" class="btn-heart" data-wish-id="g-star-marque" data-nom="G-star-marque" data-prix="10" data-img="imgs/chem3.jpg">
+          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+        </button>
+    </article> 
+
+  </div> 
+</section>
+
+            <section id="bas" class="products-category">
+              <div class="category-head">
+                <div class="category-head-top">
+                  <div><span class="cat-kicker">BOTTONS • COUPE PARFAITE</span><h2>NOS BAS</h2></div>
+                  <span class="badge-taille">28 à 42 • Slim & Regular</span>
+                </div>
+                <p class="category-desc">Jeans brut, chinos et pantalons cargo. Coupe ajoutée, confort toute la journée et finitions solides pour un style qui dure.</p>
+              </div>
+                <div class="products-grid">
+                    <article class="product-cart" id="jeans-grec" data-categorie="homme">
+                        <img src="imgs/pat1.jpg" alt="jeans grec">
+                        <h3>Jeans grec</h3>
+                        <p>decouvrez la qualité et la frechêur de nos pantalon</p>
+                        <h3> 12 $ / 27 000 CDF</h3>
+                        <a href="produit.html?id=jeans-grec" id="jeans-grec" class="btn-voir">Voir les détails / Choisir...</a>
+                        <button type="button" class="btn-heart" data-wish-id="jeans-grec data-nom="Jeans grec" data-prix="12" data-img="imgs/pat1.jpg">
+                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        </button>
+                    </article>
+
+                    <article class="product-cart" id="g-star" data-categorie="enfant">
+                        <img src="imgs/chem12.jpeg" alt="G-star">
+                        <h3>G-star</h3>
+                        <p>Jeans proprement dit avec un tissus éxceptionnel</p>
+                        <h3> 15 $ / 35 000 CDF</h3>
+                        <a href="produit.html?id=g-star" id="g-star" class="btn-voir">Voir les détails / Choisir...</a>
+                        <button type="button" class="btn-heart" data-wish-id="g-star" data-nom="G-star" data-prix="15" data-img="imgs/chem12.jpeg">
+                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        </button>
+                    </article>
+
+                    <article class="product-cart" id="ralf" data-categorie="homme">
+                        <img src="imgs/giesta.jpg" alt="chemise G-star">
+                        <h3>Ralf</h3>
+                        <p>Votre habillement impose le respect avec nos pantallons</p>
+                        <h3> 15 $ / 35 000 CDF</h3>
+                        <a href="produit.html?id=ralf" id="ralf" class="btn-voir">Voir les détails / Choisir...</a>
+                        <button type="button" class="btn-heart" data-wish-id="ralf" data-nom="Ralf" data-prix="10" data-img="imgs/giesta.jpg">
+                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        </button>
+                    </article>
+                </div>
+            </section>
+
+            <section id="costumes" class="products-category">
+              <div class="category-head">
+                <div class="category-head-top">
+                  <div><span class="cat-kicker">OUTERWEAR • SAISON SECHE & PLUIE</span><h2>NOS VESTE</h2></div>
+                  <span class="badge-taille">Tailles S - M - XL - XXL</span>
+                </div>
+                <p class="category-desc">Coupes modernes, tissus résistant et doublures confortables. Bomber, denim ou blazer décontracté pour affronter Butembo avec style.</p>
+              </div>
+                <div class="products-grid">
+                    <article class="product-cart" id="veste-complet" data-categorie="homme">
+                        <img src="imgs/veste1.webp" alt="Veste complet">
+                        <h3>Veste complet</h3>
+                        <p>decouvrez la qualité et la frechêur de nos costumes accombagner des sacs</p>
+                        <h3> 35 $ / 80 500 CDF</h3>
+                        <a href="produit.html?id=veste-complet" id="veste-complet" class="btn-voir">Voir les détails / Choisir...</a>
+                        <button type="button" class="btn-heart" data-wish-id="veste-complet" data-nom="Veste complet" data-prix="35" data-img="imgs/veste1.webp">
+                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        </button>
+                    </article>
+
+                    <article class="product-cart" id="quatar" data-categorie="homme">
+                        <img src="imgs/silhouettes3.jpg" alt="G-star">
+                        <h3>QATAR</h3>
+                        <p>Completer votre habiellent avec une veste Quatar pour une bonne finnitions</p>
+                        <h3> 15 $ / 35 000 CDF</h3>
+                    
+                        <a href="produit.html?id=quatar" id="quatar" class="btn-voir">Voir les détails / Choisir...</a>
+                        <button type="button" class="btn-heart" data-wish-id="quatar" data-nom="Quatar" data-prix="15" data-img="imgs/silhouettes3.jpg">
+                          <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                          <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
+                        </button>
+                    </article>
+
+                </div>
+            </section>
+
+            <section id="chaussures" class="products-category">
+              <div class="category-head">
+                <div class="category-head-top">
+                  <div><span class="cat-kicker">FOOTWEAR • OPEN SHOWS</span><h2>NOS CHAUSSURES</h2></div>
+                  <span class="badge-taille">Pointures 38 - 45</span>
+                </div>
+                <p class="category-desc">Confort & durabilité</p>
+              </div>
+                <div class="products-grid">
+                    <article class="product-cart" id="chaussures-fermer"  data-categorie="standard">
+                        <img src="imgs/chaussures1.jpg" alt="Chaussures fermer">
+                        <h3>Chaussures fermer</h3>
+                        <p>Sneakers, mocassins et derbies. Semelle confort, cuir et toiles de qualité  pour marcher, travailler et sortir sans compromis.</p>
+                        <h3> DE 10$ à 35$</h3>
+                        <a href="produit.html?id=chaussures-fermer" id="chaussures-fermer" class="btn-voir">Voir les chaussures fermer</a>
+                    </article>
+
+                    <article class="product-cart" id="sandals" data-categorie="standard">
+                        <img src="imgs/sandal1.jpg" alt="Sandals">
+                        <h3>Sandals</h3>
+                        <p>Respirantes, légères et robustes: Pour la maison, la ville ou un promenade. Style décontracté avec maintien parfait.</p>
+                        <h3>DE 10$ à 35$</h3>
+                        <a href="produit.html?id=sandals" id="sandals" class="btn-voir">Voir les sandals</a>
+                    </article>
+                </div>
+            </section>
+
+            <section id="accessoires" class="products-category">
+              <div class="category-head">
+                <div class="category-head-top">
+                  <div><span class="cat-kicker">ACCESSOIRES • LUXE ADORABLE</span><h2>ACCESSOIRES</h2></div>
+                  <span class="badge-taille">Cravates • Montres • Ceintures</span>
+                </div>
+                <p class="category-desc">Les detailles fait l'homme. Cravates soyeuses, montre style Rolex - Hublot, ceintures cuir et portefeuilles, Pour passer de simple à distingué.</p>
+              </div>
+                <div class="products-grid">
+                    <article class="product-cart" id="chapeau" data-categorie="standard">
+                        <img src="imgs/chap1.jpg" alt="accessoires1">
+                        <h3>Chapeau, Cagoule, Sacs...</h3>
+                        <p>Casquets bobs et chapeaux street. La touche final qui protège du soleil et signe de votre look en une seconde.</p>
+                        <a href="produit.html?id=chapeau" id="chapeau" class="btn-voir">Voir les détails / Choisir...</a>
+                    </article>
+
+                    <article class="product-cart" id="bracelet-chenette" data-categorie="standard">
+                        <img src="imgs/bracelet1.jpg" alt="accessoires2">
+                        <h3>Cravates, Montre Rolex / Hublot ...<h3>
+                        <p>Completez votre habiellement avec un des accessoires pour finnaliser votre style</p>
+                        <a href="produit.html?id=bracelet-chenette" id="bracelet-chenette" class="btn-voir">Voir les détails / Choisir...</a>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <div class="avant-footer">
+            <section class="premier-commande">
+                <p><strong>Pour votre premier commande (achat)</strong></p>
+                <ul>
+                    <li>✅-10% sur votre premier commande</li>
+                    <li>📦Amballage et Livraison special</li>
+                </ul>
+            </section>
+        
+         <nav>
+            <div class="table">
+                <h4>Lien rapides</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="produits.html">Produits</a></li>
+                    <li><a href="plan-du-site.html">Plan du site</a></li>
+                </ul>
+            </div>
+                <div class="socials-avant">
+                    <h4>suiver nous sur :</h4>
+                    <div class="icons-avant">
+                        <a href="https://wa.me/243851961132" target="_blank"><img src="imgs/wat.png" alt="Compte watsap" width="50" height="50"><span>Watsap</span></a>
+                        <a href="https://www.facebook.com/share/1LqJcCoWGK/" target="_blank"><img src="imgs/fac.png" alt="Compte facebook" width="50" height="50"><span>Facebook</span></a>
+                        <a href="https://instagram.com/KYASWADAVID" target="_blank"><img src="imgs/insta.png" alt="Page instagram" width="50" height="50"><span>Instagram</span></a>
+                        <a href="https://www.tiktok.com/@f.kavisky" target="_blank"><img src="imgs/tik.png" alt="Compte tiktok" width="50" height="50"><span>Tiktok</span></a>
+                    </div>
+               </div>
+         </nav>
+        </div>
+
+            
+        <footer>
+            <section>
+                <h2>DN Store🛒</h2>
+                <p>La boutique qui vous habille sans vous déplacer.</p>
+            </section>
+
+            <section>
+                    <h3>Mention légales</h3>
+                    <ul>
+                        <li>
+                            <a href="mentions-legals.html">Mentions légales</a>
+                        </li>
+                        <li>
+                            <a href="cgv.html">Condition générales de vente</a>
+                        </li>
+                        <li>
+                            <a href="plan-du-site.html">Plan du site</a>
+                        </li>
+                    </ul>
+                    <p>📍 Marché central, BUTEMBO🛍</p>
+            </section>
+                <p id="copiright">© 2026 DN Store. Tout droits réservés.</p>
+        </footer>
+
+        <!-- BOTTOM NAV FIXE PRO DN STORE -->
+<div class="bottom-nav show" id="bottomNav">
+  <a href="index.html" class="nav-item"><span>🏠</span>ACCUEIL</a>
+  <a href="produits.html" class="nav-item"><span>🛍</span>PRODUITS <b id="bottom-produits-badge" class="badge-new" style="display:none;">0</b></a>
+  <a href="panier.html" class="nav-item"><span>🛒</span>PANIER <b id="nombre-articles">0</b></a>
+  <a href="profil.html" class="nav-item"><span>👤</span>PROFIL</a>
+</div>
+      <div class="nav-fleches">
+          <button onclick="goBack()" title="Retour" aria-label="Retour">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+            <span>Retour</span>
+          </button>
+      </div>
+    </body>
+</html>
