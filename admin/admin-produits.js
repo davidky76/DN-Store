@@ -55,30 +55,93 @@ function getPhoto(num){
 
 
 // DN-STORE - ADMIN PRODUITS - communique avec admin.html taille via dn_produits $
-function getProduits(){ return JSON.parse(localStorage.getItem('dn_produits') || '[]'); }
-function saveProduits(liste){
-  try {
-    localStorage.setItem('dn_produits', JSON.stringify(liste));
-  } catch(e) {
-    if(e.name === 'QuotaExceededError'){
-      alert("Stockage plein ! Tes photos sont trop lourdes. Je sauve sans les grosses photos en data: , utilise plutôt des liens ou des petits fichiers.");
-      // On sauve une version allégée : on enlève les photos en data: trop lourdes
-      const allege = liste.map(p => ({
-        ...p,
-        photo: p.photo && p.photo.startsWith('data:') ? "" : p.photo,
-        photo2: p.photo2 && p.photo2.startsWith('data:') ? "" : p.photo2,
-        photo3: p.photo3 && p.photo3.startsWith('data:') ? "" : p.photo3,
-        photo4: p.photo4 && p.photo4.startsWith('data:') ? "" : p.photo4,
-        images: (p.images || []).map(im => im.startsWith('data:') ? "" : im).filter(Boolean)
-      }));
-      localStorage.setItem('dn_produits', JSON.stringify(allege));
-    } else {
-      throw e;
-    }
-  }
+// ===== ADMIN-PRODUITS branché Supabase - On garde ton système =====
+// supabaseClient vient de ../supabase-config.js
+
+let produits = [];
+let idEnCours = null;
+function getProduits(){ return produits; }
+function saveProduits(){/* On ne sauvegarde plus dans le tiroir, c'est supabase qui le fait */ }
+
+// --- On traduit Supabase -> Ton Admin ---
+// Supabase : taille (sans s), image (tableau)
+// Admin : tailles (avec s), images
+// ===== TRADUCTION CORRIGÉE - Avec les vrais noms Supabase =====
+function fromDB(p){
+  return {
+    id: p.id,
+    nom: p.nom,
+    prix: p.prix,
+    stock: p.stock,
+    categorie: p.categorie,
+    genre: p.genre,
+    description: p.description || "",
+    // Tes photos : image = tes 4 photos ensemble
+    // Si image est vide, on prend photo2, photo3, photo4 en secours
+    images: (p.image && p.image.length ? p.image : [p.image?.[0], p.photo2, p.photo3, p.photo4].filter(Boolean)),
+    photo: (p.image && p.image[0]) || "",
+    tailles: p.tailles || [], // <-- AVEC un S, comme dans Supabase
+    couleurs: p.couleurs || []
+  };
 }
 
-let idEnCours = null;
+function toDB(p){
+  return {
+    nom: p.nom,
+    prix: p.prix,
+    stock: p.stock,
+    categorie: p.categorie,
+    genre: p.genre,
+    description: p.description,
+    image: p.images, // tes 4 photos en un seul tableau
+    tailles: p.tailles, // <-- AVEC un S
+    couleurs: p.couleurs,
+    // On remplit aussi photo2, photo3, photo4 pour que produit.html les voie
+    photo2: p.images[1] || null,
+    photo3: p.images[2] || null,
+    photo4: p.images[3] || null
+  };
+}
+
+// --- Charger les produits depuis Supabase ---
+async function chargerProduits(){
+  const { data, error } = await supabaseClient
+    .from('produits')
+    .select('*')
+    .order('id', { ascending: false });
+
+  if(error){ console.log(error); alert("Erreur Supabase : " + error.message); return; }
+  produits = data.map(fromDB);
+  afficherProduits();
+}
+
+// --- Sauvegarder : Ajouter ou Modifier dans Supabase ---
+async function sauvegarderProduit(produit){
+  let result;
+  if(idEnCours){
+    result = await supabaseClient.from('produits').update(toDB(produit)).eq('id', idEnCours);
+  } else {
+    result = await supabaseClient.from('produits').insert([toDB(produit)]);
+  }
+  if(result.error){
+    alert("Erreur Supabase : " + result.error.message);
+    return false; // <-- ça, c'est important, on dit "ça a échoué"
+  }
+  await chargerProduits();
+  return true; // <-- ça, c'est "ça a réussi"
+}
+
+// --- Supprimer dans Supabase ---
+async function supprimerProduit(id){
+  if(!confirm("Supprimer ce produit, Mr ?")) return;
+  const { error } = await supabaseClient.from('produits').delete().eq('id', id);
+  if(error) return alert(error.message);
+  await chargerProduits();
+}
+
+// Au lancement, on charge depuis Supabase, pas depuis le tiroir
+chargerProduits();
+
 let filtreActuel = "tous";
 let recherche = "";
 let photoBase64 = "";
@@ -104,7 +167,7 @@ function getCouleursCochees(){
   return [...document.querySelectorAll('input[name="couleur"]:checked')].map(i=>i.value);
 }
 
-form.addEventListener('submit', (e)=>{
+form.addEventListener('submit', async (e)=>{
   e.preventDefault();
   const nom = document.getElementById('nom').value.trim();
   const categorie = document.getElementById('categorie').value;
@@ -144,21 +207,24 @@ if(categorie !== "Accessoires" && nbCouleursCochees === 0){
 // === FIN VALIDATION ===
 
 
-  if(idEnCours){
-    produits = produits.map(p => p.id === idEnCours ? {...p, categorie, genre, nom, prix, stock, description, photo, images, tailles:getTaillesCochees(), couleurs:getCouleursCochees()} : p);
-    idEnCours = null;
-    document.getElementById('titreForm').textContent = "+ Ajouter un produit";
-    document.getElementById('btnAnnuler').style.display = 'none';
-  } else {
-    produits.push({id: Date.now(), categorie, genre, nom, prix, stock, description, photo, images, tailles:getTaillesCochees(), couleurs:getCouleursCochees()});
-  }
- 
-  saveProduits(produits);
-  form.reset();
+  // ===== NOUVEAU : On envoie dans Supabase, on garde ton système =====
+const nouveauProduit = {
+  categorie, genre, nom, prix, stock, description,
+  photo, images,
+  tailles: getTaillesCochees(),
+  couleurs: getCouleursCochees()
+};
 
-  
-  afficherTaillesPourSection(""); //on vide les tailles
-  // On cache les 4 aperçus, pas seulement la Photo 1
+await sauvegarderProduit(nouveauProduit);
+
+// On remet le titre normal
+document.getElementById('titreForm').textContent = "+ Ajouter un produit";
+document.getElementById('btnAnnuler').style.display = 'none';
+
+form.reset();
+
+afficherTaillesPourSection(""); //on vide les tailles
+// On cache les 4 aperçus, pas seulement la Photo 1
 ['previewPhoto','previewPhoto2','previewPhoto3','previewPhoto4'].forEach(id => {
   const img = document.getElementById(id);
   if(img){ img.src = ""; img.style.display = 'none'; }
@@ -171,9 +237,12 @@ photoBase64 = "";
   if(f) f.value = "";
 });
 
+const ok = await sauvegarderProduit(nouveauProduit);
+if(!ok) return; // Si ça a échoué, on s'arrête, on n'affiche pas "Succès"
+
 idEnCours = null;
-  afficherProduits();
-  alert("Produit enregistré ! Va voir ton Dashboard, il a déjà changé.");
+alert("Produit enregistré dans Supabase ! Va voir produits.html, il est là.");
+
 });
 
 
