@@ -1,3 +1,69 @@
+// ===== DASHBOARD : Produits depuis Supabase, Commandes encore en local =====
+// supabaseClient vient de ../supabase-config.js
+
+let produits = []; // <-- cette liste va venir de Supabase, pas du tiroir
+let commandes = []; // <-- celle-là, on la garde en local pour l'instant
+
+// Tes anciennes fonctions getProduits() / getCommandes(), on les garde
+// comme petits ponts, pour ne pas casser ton code qui marche déjà
+function getProduits(){ return produits; }
+function getCommandes(){
+  try{ return JSON.parse(localStorage.getItem('dn_commandes')) || JSON.parse(localStorage.getItem('commandes')) || []; }
+  catch(e){ return []; }
+}
+
+// --- On traduit Supabase -> Ton Dashboard ---
+function fromDB(p){
+  return {
+    id: p.id,
+    nom: p.nom,
+    prix: p.prix,
+    stock: p.stock,
+    categorie: p.categorie,
+    genre: p.genre,
+    description: p.description || "",
+    photo: (p.image && p.image[0]) || "",
+    images: p.image || [],
+    tailles: p.tailles || [],
+    couleurs: p.couleurs || []
+  };
+}
+
+// --- On charge les produits depuis Supabase, puis on lance ton Dashboard ---
+async function demarrerDashboard(){
+  const { data, error } = await supabaseClient
+    .from('produits')
+    .select('*')
+    .order('id', { ascending: false });
+
+  if(error){ console.log(error); alert("Erreur Supabase Dashboard : " + error.message); return; }
+
+  produits = data.map(fromDB);
+  commandes = getCommandes();
+
+  // Ici, Store, tu appelles TA fonction qui existe déjà, celle qui affiche tout
+  // Elle s'appelle peut-être afficherDashboard() ou mettreAJourDashboard() ou init()
+  // Tu mets son nom ici, tu ne changes rien d'autre dans ton fichier
+  if(typeof afficherDashboard === "function") afficherDashboard();
+  if(typeof mettreAJourDashboard === "function") mettreAJourDashboard();
+  if(typeof init === "function") init();
+  if(typeof afficherProduitsSurveiller === "function") afficherProduitsSurveiller();
+  if(typeof afficherCommandesRecentes === "function") afficherCommandesRecentes();
+}
+
+demarrerDashboard(); 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  // DN-STORE ADMIN - DASHBOARD FINAL
 function getProduits(){ return JSON.parse(localStorage.getItem('dn_produits') || '[]'); }
 function getCommandes(){ return JSON.parse(localStorage.getItem('dn_commandes') || '[]'); }

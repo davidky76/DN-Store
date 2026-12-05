@@ -73,6 +73,22 @@
             <option value="Accessoires">🎩 Accessoires</option>
           </select>
 
+          <label>Sous-section du produit</label>
+          <select id="sousCategorie" style="padding: 11px;border: 1px solid #ddd;border-radius: 10px;width: 100%;">
+            <option value="">- Choisis la sous-section -</option>
+
+            <!--Pour nos chaussures-->
+            <option value="fermees" data-parent="Nos chaussures">👟 Chaussures fermées</option>
+            <option value="sandales" data-parent="Nos chaussures">👡 Sandales</option>
+
+            <!--Pour les accessoires-->
+            <option value="cravates" data-parent="Accessoires">👔 Cravates</option>
+            <option value="ceintures" data-parent="Accessoires">Ceintures</option>
+            <option value="casquettes" data-parent="Accessoires">🧢 Casquettes</option>
+            <option value="sacs" data-parent="Accessoires">🎒 Sacs</option>
+            <option value="montres" data-parent="Accessoires">⌚ Montres</option>
+          </select>
+
           <label>Catégorie - pour qui ?</label>
           <select id="genre" required style="padding: 11px;border: 1px solid #ddd;border-radius: 10px;width: 100%;">
             <option value="">-- Pour qui ?</option>

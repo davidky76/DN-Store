@@ -248,17 +248,32 @@
                             <a href="plan-du-site.html">Plan du site</a>
                         </li>
                     </ul>
-                    <p>📍 Marché central, BUTEMBO🛍</p>
+                    <p class="footer-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Marché central, BUTEMBO🛍</p>
             </section>
-            <p id="copiright">© 2026 DN Store. Tout droits réservés.</p>
+                <p id="copiright">© 2026 DN Store. Tout droits réservés.</p>
         </footer>
-        <!-- BOTTOM NAV FIXE PRO DN STORE -->
-        <div class="bottom-nav show" id="bottomNav">
-            <a href="index.html" class="nav-item"><span>🏠</span>ACCUEIL</a>
-            <a href="produits.html" class="nav-item"><span>🛍</span>PRODUITS <b id="bottom-produits-badge" class="badge-new" style="display:none;">0</b></a>
-            <a href="panier.html" class="nav-item"><span>🛒</span>PANIER <b id="nombre-articles">0</b></a>
-            <a href="profil.html" class="nav-item"><span>👤</span>PROFIL</a>
-          </div>
+
+        <!-- BOTTOM NAV FIXE PRO DN STORE - AVEC SVG -->
+<div class="bottom-nav show" id="bottomNav">
+  <a href="index.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+    <span>ACCUEIL</span>
+  </a>
+  <a href="produits.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 13H4.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+    <span>PRODUITS</span>
+    <b id="bottom-produits-badge" class="badge-new" style="display:none;">0</b>
+  </a>
+  <a href="panier.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M3 4h2l2.5 11.5a2 2 0 0 0 2 1.5h8.5a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+    <span>PANIER</span>
+    <b id="nombre-articles">0</b>
+  </a>
+  <a href="profil.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    <span>PROFIL</span>
+  </a>
+</div>
       <script>
         // RECHERCHE DN STORE - VERSION CLEAN
 const tousLesProduits = [
@@ -362,6 +377,17 @@ if(btnOpen && overlay){
           window.location.href = 'index.html';
         }
       }
+
+      // ===== BOTTOM NAV : Mettre le point doré sur la bonne page =====
+const pageActuelle = window.location.pathname.split("/").pop() || "index.html";
+document.querySelectorAll(".bottom-nav .nav-item").forEach(lien => {
+  const cible = lien.getAttribute("href");
+  if(cible === pageActuelle){
+    lien.classList.add("active");
+  } else {
+    lien.classList.remove("active");
+  }
+});
       </script>
       <div class="nav-fleches">
           <button onclick="goBack()" title="Retour" aria-label="Retour">

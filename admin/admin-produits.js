@@ -1,3 +1,58 @@
+  
+// ===== Tu tapes juste le nom, on s'occupe du chemin =====
+// Ex : tu tapes "baleciage-img.jpeg" -> on transforme en "imgs/baleciage-img.jpeg" pour stocker
+// Et pour afficher dans l'Admin, on transforme en "../imgs/baleciage-img.jpeg"
+function corrigerPhoto(photo){
+  if(!photo) return "";
+  if(photo.startsWith("http")) return photo; // lien Storage, on ne touche pas
+  if(photo.startsWith("data:")) return photo; // ancienne photo lourde, on ne touche pas
+  if(photo.startsWith("../imgs/")) return photo; // déjà bon pour l'Admin
+
+  // Tu as tapé juste le nom, sans imgs/ ?
+  if(!photo.includes("/")){
+    // On stocke toujours en "imgs/nom.jpg"
+    // Pour AFFICHER dans l'Admin, on mettra "../" devant au moment de l'affichage
+    return "imgs/" + photo;
+  }
+
+  // Tu as tapé "imgs/nom.jpg" et on est dans l'Admin ?
+  if(window.location.pathname.includes("/admin/") && photo.startsWith("imgs/")){
+    return "../" + photo;
+  }
+  return photo;
+}
+ 
+ 
+ 
+ 
+ 
+ 
+ // ===== ENVOYER UNE PHOTO DANS SUPABASE STORAGE =====
+async function envoyerPhotoSurSupabase(fichier){
+  if(!fichier) return null;
+  // On donne un nom unique, pour ne pas écraser une autre photo
+  const nomUnique = Date.now() + "_" + fichier.name;
+
+  // 1. On envoie le fichier dans le bucket "produits"
+  const { error } = await supabaseClient.storage
+    .from('produits')
+    .upload(nomUnique, fichier);
+
+  if(error){ alert("Erreur envoi photo : " + error.message); return null; }
+
+  // 2. On récupère le lien public de la photo
+  const { data } = supabaseClient.storage
+    .from('produits')
+    .getPublicUrl(nomUnique);
+
+  return data.publicUrl; // Ex : https://...supabase.co/storage/v1/object/public/produits/123_baleciage...
+}
+ 
+ 
+ 
+ 
+ 
+ 
  // Compresse une photo : max 800px, qualité 70% -> passe de 3Mo à ~80Ko
 function compresserImage(file, callback){
   const reader = new FileReader();
@@ -38,10 +93,9 @@ function compresserImage(file, callback){
   compresserImage(file, (petiteImage) => {
     preview.src = petiteImage;
     preview.style.display = 'block';
-    if(inputUrl) inputUrl.value = petiteImage;
   });
 });
-  if(inputUrl) inputUrl.addEventListener('input', () => { preview.src = inputUrl.value; preview.style.display = inputUrl.value ? 'block' : 'none'; });
+  if(inputUrl) inputUrl.addEventListener('input', () => { preview.src = corrigerPhoto(inputUrl.value); preview.style.display = inputUrl.value ? 'block' : 'none'; });
 }
 brancherPhoto(1); brancherPhoto(2); brancherPhoto(3); brancherPhoto(4);
 
@@ -49,6 +103,21 @@ function getPhoto(num){
   const inputUrl = document.getElementById(num === 1 ? 'photoUrl' : 'photoUrl' + num);
   return inputUrl ? inputUrl.value.trim() : '';
 }
+
+
+
+
+
+async function photoFinale(num, ancienne){
+  const inputFile = document.getElementById(num === 1 ? 'photoInput' : 'photoInput' + num);
+  const fichier = inputFile ? inputFile.files[0] : null;
+  if(fichier){
+    const url = await envoyerPhotoSurSupabase(fichier);
+    if(url) return url; // lien Storage, ex : https://...supabase.co/...
+  }
+  return getPhoto(num) || ancienne || ""; // sinon, juste le nom que tu as tapé
+}
+
 
 
 
@@ -74,6 +143,7 @@ function fromDB(p){
     prix: p.prix,
     stock: p.stock,
     categorie: p.categorie,
+    sous_categorie: p.sous_categorie || "",
     genre: p.genre,
     description: p.description || "",
     // Tes photos : image = tes 4 photos ensemble
@@ -91,6 +161,7 @@ function toDB(p){
     prix: p.prix,
     stock: p.stock,
     categorie: p.categorie,
+    sous_categorie: p.sous_categorie || null,
     genre: p.genre,
     description: p.description,
     image: p.images, // tes 4 photos en un seul tableau
@@ -171,6 +242,7 @@ form.addEventListener('submit', async (e)=>{
   e.preventDefault();
   const nom = document.getElementById('nom').value.trim();
   const categorie = document.getElementById('categorie').value;
+  const sous_categorie = document.getElementById('sousCategorie')?.value || "";
   const genre = document.getElementById('genre').value;
   if(!categorie){alert("Choisis d'abord la section"); return;}
   const prix = Number(document.getElementById('prix').value);
@@ -180,13 +252,16 @@ form.addEventListener('submit', async (e)=>{
   const ancienProduit = idEnCours ? getProduits().find(x => x.id === idEnCours) : null;
   const anciennesImages = ancienProduit ? (ancienProduit.images || [ancienProduit.photo, ancienProduit.photo2, ancienProduit.photo3, ancienProduit.photo4]) : [];
   //Si pas de nouvelles photos, on garde l'ancienne
-  const photo = getPhoto(1) || anciennesImages[0] || "";
-  const images = [
-    getPhoto(1) || anciennesImages[0] || "",
-    getPhoto(2) || anciennesImages[1] || "", 
-    getPhoto(3) || anciennesImages[2] || "",
-    getPhoto(4) || anciennesImages[3] || "",
-  ].filter(p => p !== '');
+  // // ===== Si tu as choisi un FICHIER, on l'envoie dans Storage, sinon on garde le nom tapé =====
+
+const photo = await photoFinale(1, anciennesImages[0]);
+const images = [
+  await photoFinale(1, anciennesImages[0]),
+  await photoFinale(2, anciennesImages[1]),
+  await photoFinale(3, anciennesImages[2]),
+  await photoFinale(4, anciennesImages[3]),
+].filter(p => p !== '');
+
 
   if(!nom || !prix || stock < 0){ alert("Remplis nom, prix et stock"); return; }
 
@@ -209,7 +284,7 @@ if(categorie !== "Accessoires" && nbCouleursCochees === 0){
 
   // ===== NOUVEAU : On envoie dans Supabase, on garde ton système =====
 const nouveauProduit = {
-  categorie, genre, nom, prix, stock, description,
+ sous_categorie, categorie, genre, nom, prix, stock, description,
   photo, images,
   tailles: getTaillesCochees(),
   couleurs: getCouleursCochees()
@@ -269,7 +344,7 @@ function afficherProduits(){
   zone.innerHTML = liste.map(p=>{
     let badge = p.stock===0 ? `<span class="badge badge-rupture">Rupture</span>` : p.stock<=5 ? `<span class="badge badge-critique">Critique : ${p.stock}</span>` : `<span class="badge badge-ok">En stock : ${p.stock}</span>`;
     return `<div class="ligne" style="gap:10px">
-      <img src="${p.photo}" style="width:52px;height:52px;object-fit:cover;border-radius:10px" onerror="this.src='https://via.placeholder.com/52'">
+      <img src="${corrigerPhoto(p.photo)}" style="width:52px;height:52px;object-fit:cover;border-radius:10px" onerror="this.src='https://via.placeholder.com/52'">
       <div style="flex:1"><span style="font-size:11px;background:#f1f3f6;padding:3px 8px;border-radius:20px>${p.categorie || 'Sans section'}</span><br><b>${p.nom}</b><small>${Number(p.prix)} $ / ${(Number(p.prix) * 2300).toLocaleString()} $ - Tailles: ${(p.tailles||[]).join(', ') || ' - '} - Couleurs: ${(p.couleurs||[]).join(', ') || ' - '}</small><br><small>${p.description||''}</small></div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${badge}
         <div><button onclick="modifierProduit(${p.id})" style="padding:6px 10px;border-radius:8px;border:1px solid #ddd;cursor:pointer">Modifier</button>
@@ -316,7 +391,7 @@ const previews = [
 previews.forEach(([id, src]) => {
   const img = document.getElementById(id);
   if(img){
-    if(src){ img.src = src; img.style.display = 'block'; }
+    if(src){ img.src = corrigerPhoto(src); img.style.display = 'block'; }
     else { img.style.display = 'none'; }
   }
 });
@@ -434,6 +509,39 @@ document.getElementById('btnAnnuler').addEventListener('click', () => {
   window.scrollTo({top:0, behavior:'smooth'});
 });
   
+
+
+
+
+
+// ===== SOUS-SECTION : On ne montre que celles de la grande section choisie =====
+const selectCat = document.getElementById("categorie");
+const selectSous = document.getElementById("sousCategorie");
+
+if(selectCat && selectSous){
+  selectCat.addEventListener("change", () => {
+    const catChoisie = selectCat.value;
+
+    // On cache toutes les sous-sections d'abord
+    selectSous.querySelectorAll("option").forEach(opt => {
+      if(!opt.value) return; // on garde "-- Choisir --"
+      // Si la sous-section appartient à la grande section choisie, on la montre, sinon on la cache
+      opt.style.display = (opt.dataset.parent === catChoisie) ? "block" : "none";
+    });
+
+    // On remet à zéro
+    selectSous.value = "";
+
+    // Si la grande section n'a pas de sous-section, on cache tout le menu
+    // Ex : Nos polos, Nos tricots, Nos hauts... n'ont pas de sous-section
+    if(catChoisie === "Nos chaussures" || catChoisie === "Accessoires"){
+      selectSous.parentElement.style.display = "block";
+      selectSous.style.display = "block";
+    } else {
+      selectSous.style.display = "none";
+    }
+  });
+}
 
 
 
