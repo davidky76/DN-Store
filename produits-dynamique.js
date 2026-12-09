@@ -41,14 +41,26 @@ const MAP_SECTION = {
 
 function prixEnFC(prixUSD){ return Math.round(prixUSD * 2300); }
 
+// On enlève "Nos", "Les", etc., pour que "Nos chaussures" devienne "chaussures"
+function normaliserSection(c){
+  const s = String(c || "").toLowerCase();
+  if(s.includes("chaussure")) return "chaussures";
+  if(s.includes("accessoire")) return "accessoires";
+  if(s.includes("haut")) return "hauts";
+  if(s.includes("bas")) return "bas";
+  if(s.includes("costume")) return "costumes";
+  if(s.includes("polo")) return "polos";
+  return s.replace("nos ", "").replace("les ", "").trim();
+}
+
 function creerArticleAdmin(p){
   const id = "admin-" + p.id;
   const prixUSD = Number(p.prix);
   const prixFC = prixEnFC(prixUSD).toLocaleString();
   const dispo = p.stock === 0 ? '<span style="color:#e63944;font-weight:700">RUPTURE</span>' : p.stock <= 5 ? `<span style="color:#f59e0b;font-weight:700">Plus que ${p.stock} en stock</span>` : `<span style="color:#16a34a">En stock</span>`;
   return `
-  <article class="product-cart" id="${id}" data-categorie="${(p.categorie || 'standard').toLowerCase()}">
-    <a href="produit.html?id=${id}"><img src="${p.image || p.photo}" alt="${p.nom}" onerror="this.src='imgs/default.jpg'"></a>
+  <article class="product-cart" id="${id}" data-categorie="${normaliserSection(p.categorie)}" data-section="${normaliserSection(p.categorie)}" data-sous="${String(p.sous_categorie || "").toLowerCase()}">
+    <a href="produit.html?id=${id}"><img src="imgs/${String(p.image || p.photo || '').replace('imgs/', '')} " alt="${p.nom}" onerror="this.src='imgs/default.jpg'"></a>
     <div class="product-info">
       <h3>${p.nom} <span style="font-size:11px;background:#f1f3f6;padding:3px 8px;border-radius:20px">NOUVEAU</span></h3>
       <p class="desc">${p.description || ''}</p>

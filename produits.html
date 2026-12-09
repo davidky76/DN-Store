@@ -313,7 +313,7 @@
                 </div>
                 <div id="desc-chaussures" class="desc-sous-section"></div>
               </div>
-                <div class="products-grid">
+              <div class="products-grid">
                     <article class="product-cart" id="chaussures-fermer"  data-categorie="standard" data-sous="fermees" data-section="chaussures">
                         <img src="imgs/chaussures1.jpg" alt="Chaussures fermer">
                         <h3>Chaussures fermer</h3>
@@ -786,11 +786,21 @@ document.querySelectorAll('.sub-btn').forEach(btn => {
     document.querySelectorAll(`.sub-btn[data-section="${section}"]`).forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
-    document.querySelectorAll(`.product-cart[data-section="${section}"]`).forEach(carte => {
-      carte.style.display = (filtre === "tout" || carte.dataset.sous === filtre) ? "flex" : "none";
+    // On corrige ici : c'était .product-cart, c'est .product-card avec un D
+    // Et on prend aussi les cartes qui ont data-categorie au lieu de data-section, pour être tranquille
+    document.querySelectorAll('.product-cart').forEach(carte => {
+      const sectionCarte = (carte.dataset.section || carte.dataset.categorie || "").toLowerCase();
+      const sousCarte = (carte.dataset.sous || "").toLowerCase();
+      const bonneSection = sectionCarte === String(section).toLowerCase();
+      const bonneSous = filtre === "tout" || sousCarte === String(filtre).toLowerCase();
+
+      // On ne touche que aux cartes de cette section, les autres sections, on ne les touche pas
+      if(bonneSection){
+        carte.style.display = bonneSous ? "flex" : "none";
+      }
     });
 
-    // On change la description
+    // On change la description, on la garde, comme avant
     afficherDescription(section, filtre);
   });
 });

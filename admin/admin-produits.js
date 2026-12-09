@@ -1,24 +1,25 @@
   
 // ===== Tu tapes juste le nom, on s'occupe du chemin =====
-// Ex : tu tapes "baleciage-img.jpeg" -> on transforme en "imgs/baleciage-img.jpeg" pour stocker
-// Et pour afficher dans l'Admin, on transforme en "../imgs/baleciage-img.jpeg"
-function corrigerPhoto(photo){
+ function corrigerPhoto(photo){
   if(!photo) return "";
   if(photo.startsWith("http")) return photo; // lien Storage, on ne touche pas
   if(photo.startsWith("data:")) return photo; // ancienne photo lourde, on ne touche pas
   if(photo.startsWith("../imgs/")) return photo; // déjà bon pour l'Admin
 
-  // Tu as tapé juste le nom, sans imgs/ ?
+  const estDansAdmin = window.location.pathname.includes("/admin/");
+  const prefixe = estDansAdmin ? "../imgs/" : "imgs/";
+
+  // Tu as tapé juste le nom, sans imgs/ : "rdc.jpg"
   if(!photo.includes("/")){
-    // On stocke toujours en "imgs/nom.jpg"
-    // Pour AFFICHER dans l'Admin, on mettra "../" devant au moment de l'affichage
-    return "imgs/" + photo;
+    // On stocke toujours en "imgs/nom.jpg", pour AFFICHER dans l'Admin, on mettra "../" devant
+    return prefixe + photo;
   }
 
   // Tu as tapé "imgs/nom.jpg" et on est dans l'Admin ?
-  if(window.location.pathname.includes("/admin/") && photo.startsWith("imgs/")){
+  if(estDansAdmin && photo.startsWith("imgs/")){
     return "../" + photo;
   }
+
   return photo;
 }
  
@@ -148,12 +149,22 @@ function fromDB(p){
     description: p.description || "",
     // Tes photos : image = tes 4 photos ensemble
     // Si image est vide, on prend photo2, photo3, photo4 en secours
-    images: (p.image && p.image.length ? p.image : [p.image?.[0], p.photo2, p.photo3, p.photo4].filter(Boolean)),
-    photo: (p.image && p.image[0]) || "",
+    images: (p.image || []).map(nom => String(nom).replace("imgs/", "")),
+    photo: (p.image && p.image[0] ? String(p.image[0]).replace("imgs/", "") : ""),
     tailles: p.tailles || [], // <-- AVEC un S, comme dans Supabase
     couleurs: p.couleurs || []
   };
 }
+
+// ===== ADMIN : Pour afficher l'aperçu même si tu tapes juste le nom, sans imgs/ =====
+function pourAfficher(nom){
+  if(!nom) return "";
+  nom = String(nom).trim();
+  if(nom.startsWith("http") || nom.startsWith("data:") || nom.startsWith("imgs/")) return nom;
+  // Sinon, c'est juste le nom comme "rdc.jpg", on remet imgs/ devant pour l'affichage
+  return "imgs/" + nom.replace(/^\/+/, "");
+}
+  
 
 function toDB(p){
   return {
@@ -164,13 +175,9 @@ function toDB(p){
     sous_categorie: p.sous_categorie || null,
     genre: p.genre,
     description: p.description,
-    image: p.images, // tes 4 photos en un seul tableau
+    image: (p.images || []).map(nom => String(nom).replace("imgs/", "").trim()).filter(Boolean), // tes 4 photos en un seul tableau
     tailles: p.tailles, // <-- AVEC un S
     couleurs: p.couleurs,
-    // On remplit aussi photo2, photo3, photo4 pour que produit.html les voie
-    photo2: p.images[1] || null,
-    photo3: p.images[2] || null,
-    photo4: p.images[3] || null
   };
 }
 
@@ -205,8 +212,16 @@ async function sauvegarderProduit(produit){
 // --- Supprimer dans Supabase ---
 async function supprimerProduit(id){
   if(!confirm("Supprimer ce produit, Mr ?")) return;
-  const { error } = await supabaseClient.from('produits').delete().eq('id', id);
+
+  // 1. On enlève "admin-" devant, et on remet en nombre, parce que Supabase veut "43", pas "admin-43"
+  const vraiId = String(id).replace("admin-", "");
+  const idPourSupabase = isNaN(Number(vraiId)) ? vraiId : Number(vraiId);
+
+  // 2. On supprime dans Supabase avec le vrai id
+  const { error } = await supabaseClient.from('produits').delete().eq('id', idPourSupabase);
   if(error) return alert(error.message);
+
+  // 3. On recharge depuis Supabase, pour voir que c'est bien parti
   await chargerProduits();
 }
 
@@ -260,7 +275,8 @@ const images = [
   await photoFinale(2, anciennesImages[1]),
   await photoFinale(3, anciennesImages[2]),
   await photoFinale(4, anciennesImages[3]),
-].filter(p => p !== '');
+].filter(p => p !== '')
+.map(nom => String(nom).replace("imgs/", "").trim());
 
 
   if(!nom || !prix || stock < 0){ alert("Remplis nom, prix et stock"); return; }
@@ -289,8 +305,6 @@ const nouveauProduit = {
   tailles: getTaillesCochees(),
   couleurs: getCouleursCochees()
 };
-
-await sauvegarderProduit(nouveauProduit);
 
 // On remet le titre normal
 document.getElementById('titreForm').textContent = "+ Ajouter un produit";
@@ -360,15 +374,24 @@ function afficherProduits(){
 
 
 
+//Si la case existe on met. si elle n'existe pas on continue
+function mettre(id, valeur){
+  const el = document.getElementById(id);
+  if(el) el.value = valeur || "";
+}
+
 function modifierProduit(id){
   const p = getProduits().find(x=>x.id===id);
   if(!p) return;
   idEnCours = id;
-  document.getElementById('nom').value = p.nom;
-  document.getElementById('prix').value = p.prix;
-  document.getElementById('stock').value = p.stock;
-  document.getElementById('genre').value = p.genre;
-  document.getElementById('description').value = p.description || "";
+  mettre('nom', p.nom);
+  mettre('categorie', p.categorie);
+  mettre('sousCategorie', p.sous_categorie);
+  mettre('genre', p.genre);
+  mettre('prix', p.prix);
+  mettre('ancienPrix', p.ancien);
+  mettre('description', p.description);
+  mettre('stock', p.stock);
   // On récupère les 4 photos, soit dans photo/photo2..., soit dans images[]
 const ph1 = p.photo || (p.images && p.images[0]) || "";
 const ph2 = p.photo2 || (p.images && p.images[1]) || "";
@@ -412,41 +435,7 @@ previews.forEach(([id, src]) => {
 
 
 
-function supprimerProduit(id){
-  if(!confirm("Supprimer ce produit ? Il disparaîtra aussi côté client.")) return;
-  saveProduits(getProduits().filter(p=>p.id!==id));
-  afficherProduits();
-}
-document.getElementById('btnAnnuler').addEventListener('click', ()=>{ idEnCours=null; form.reset(); preview.style.display='none'; document.getElementById('titreForm').textContent="+ Ajouter un produit"; document.getElementById('btnAnnuler').style.display='none'; });
-document.getElementById('searchProduit').addEventListener('input', e=>{ recherche=e.target.value; afficherProduits(); });
-document.querySelectorAll('.filter-btn').forEach(b=> b.addEventListener('click', ()=>{
-  document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
-  filtreActuel = b.dataset.filtre; afficherProduits();
-}));
-
-// Men let u mobile
-const sidebar=document.getElementById('sidebar');
-document.getElementById('btnMenu')?.addEventListener('click', ()=>{ sidebar.classList.add('open'); document.getElementById('overlay').classList.add('show'); });
-function fermerMenu(){ sidebar.classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
-document.getElementById('btnClose')?.addEventListener('click', fermerMenu);
-document.getElementById('overlay')?.addEventListener('click', fermerMenu);
-document.getElementById('btnLogout')?.addEventListener('click', ()=> window.location.href="../index.html");
-
-document.getElementById('filtreSection').addEventListener('change', e=>{
-  filtreActuel = "tous";
-  const sectionChoisie = e.target.value;
-  // On filtre directement ici
-  const produits = getProduits();
-  const liste = sectionChoisie === "tous" ? produits : produits.filter(p=>p.categorie === sectionChoisie);
-  // On réutilise submit afficherProduits avec un petit hack : on stocke la section
-  window.sectionFiltre = sectionChoisie;
-  afficherProduits();
-});
-
-
-
-
-
+ 
 
 
 // TAILLES PAR SECTION - DN-STORE btnAnnuler

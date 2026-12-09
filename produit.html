@@ -6,6 +6,12 @@
 <title>Produit - DN Store</title>
 <link rel="stylesheet" href="style.css">
 <script src="dn.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://utozzqzdsspvnlsbutlo.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_PEPyMCiGfT32uxycErUMpQ_hIYQwu-n";
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
 </head>
 <body>
 <header>
@@ -61,11 +67,45 @@
 <div id="produit-root"></div>
 
 <script>
-const PRODUCTS_DB = {
-  "polo-de-marque": { id: "polo-de-marque", nom: "POLO de marque", desc: "Un polo en fil premium", ancien: 12, nouveau: 8, sku: "DN-POLO-001", tailles: "S - M - L - XL", couleurs: [{nom:"Blanc", code:"white"}, {nom:"Noir", code:"black"}, {nom:"Choco", code:"rgb(43,31,31)"}], images: ["imgs/polo-001.jpg","imgs/polo-002.jpg","imgs/polo-003.jpg","imgs/polo-004.jpg"] },
-  "polo-nike": { id: "polo-nike", nom: "Polo Nike", desc: "Un polo parfait d'un tissu premium", ancien: 12, nouveau: 8, sku: "DN-POLO-003", tailles: "S - M - L - XL", couleurs: [{nom:"Noir", code:"black"}, {nom:"Beige", code:"beige"}, {nom:"Grise", code:"#777"}], images: ["imgs/polo-lv.jpeg","imgs/chem3.jpg","imgs/polo2-3.jpg","imgs/polo2-4.jpg"] },
-  "polo-1977": { id: "polo-1977", nom: "Polo 1977", desc: "Un polo parfait pour vos rendez-vous", ancien: 12, nouveau: 8, sku: "DN-POLO-002", tailles: "S - M - L - XL", couleurs: [{nom:"Noir", code:"black"}, {nom:"Blanc", code:"white"}], images: ["imgs/polo2.jpg","imgs/polo.jpeg","imgs/pol4.jpg","imgs/nos-polo1.jpeg"] },
-};
+// ===== NOUVEAU : Chercher le produit dans Supabase =====
+async function getProduitSupabase(id){
+  // Si l'id c'est "admin-12", on prend juste "12"
+  // Si c'est "supabase-12", on prend juste "12"
+  // Sinon on prend l'id tel quel
+  const vraiId = String(id).replace("admin-", "").replace("supabase-", "");
+  if(!vraiId) return null;
+
+  const { data, error } = await supabaseClient
+    .from("produits")
+    .select("*")
+    .eq("id", vraiId)
+    .single();
+
+  if(error || !data) return null;
+
+  // On convertit le format Supabase -> format produit.html
+  // Supabase garde juste le nom : "rdc.jpg", on remet "imgs/rdc.jpg" pour afficher
+  const imagesSupabase = (data.image || []).map(nom => "imgs/" + String(nom).replace("imgs/", ""));
+
+  return {
+    id: id,
+    nom: data.nom,
+    desc: data.description || "",
+    ancien: Number(data.ancien_prix || 0),
+    nouveau: Number(data.prix),
+    sku: "DN-" + (data.categorie || "").toUpperCase().replace("NOS ", "") + "-" + data.id,
+    tailles: Array.isArray(data.tailles) ? data.tailles.join(" - ") : (data.tailles || "Unique"),
+    couleurs: (data.couleurs || ["Noir"]).map(nomCouleur => {
+      const map = { 'Blanc':'white', 'Noir':'black', 'Rouge':'red', 'Bleu':'blue', 'Vert':'green', 'Beige':'beige', 'Gris':'#777', 'Jaune':'yellow', 'Rose':'pink', 'Marron':'brown', 'Choco':'rgb(43,31,31)' };
+      return { nom: nomCouleur, code: map[nomCouleur] || String(nomCouleur).toLowerCase() };
+    }),
+    images: imagesSupabase.length ? imagesSupabase : ['imgs/default.jpg'],
+    stock: data.stock,
+    genre: data.genre,
+    categorie: data.categorie,
+    sous_categorie: data.sous_categorie || "",
+  };
+}
 
 // --- DN-STORE : Produits venant de l'admin ---
 function getProduitAdmin(id){
@@ -89,7 +129,7 @@ function getProduitAdmin(id){
       const map = { 'Blanc':'white', 'Noir':'black', 'Rouge':'red', 'Bleu':'blue', 'Vert':'green', 'Beige':'beige', 'Gris':'#777', 'Jaune':'yellow', 'Rose':'pink', 'Marron':'brown', 'Choco':'rgb(43,31,31)' };
       return { nom: nomCouleur, code: map[nomCouleur] || nomCouleur.toLowerCase() };
     }),
-    images: (p.images && p.images.length ? p.images.filter(Boolean).map(img => img.replace(/^\.\.\//, '')) : [p.photo || 'imgs/default.jpg']),
+    images: (p.images && p.images.length ? p.images.filter(Boolean).map(img => "imgs/" + String(img).replace("imgs/", "").replace(/^\.\.\//, "")) : [p.photo ? "imgs/" + String(p.photo).replace("imgs/", "") : 'imgs/default.jpg']),
     stock: p.stock,
     genre: p.genre,
     categorie: p.categorie
@@ -103,14 +143,32 @@ function getId(){
    return new URLSearchParams(window.location.search).get('id') || ''; 
   }
 
+  if(typeof PRODUCTS_DB === "undefined"){
+    var PRODUCTS_DB = {};
+  }
 
 
-function render(){
+
+async function render(){
+const PRODUCTS_DB = {};
+
   const id = getId();
-  const p = PRODUCTS_DB[id] || getProduitAdmin(id);
+  let p = (typeof PRODUCTS_DB !== "undefined" ? PRODUCTS_DB[id] : null) || getProduitAdmin(id);
+  if(!p){
+    // Si on ne l'a pas trouvé en dur, ni dans localStorage, on va le chercher dans Supabase
+    p = await getProduitSupabase(id);
+  }
+
   const root = document.getElementById('produit-root');
+  if(!p){
+    root.innerHTML = `<div style="text-align:center; padding:40px;">Produit non trouvé<br><a href="produits.html">Continuer mes achats</a></div>`;
+    return;
+  }
+
   const rupture = Number(p.stock ?? p.quantite ?? 1) === 0;
-  Window.produitActuel = p;
+
+  
+  window.produitActuel = p;
   if(!p){ root.innerHTML = `<div style="text-align:center; padding:40px;">Produit non trouvé<br><a href="produits.html">Continuer mes achats</a></div>`; return; }
   
   selectedTaille = null; 
@@ -202,13 +260,21 @@ function selectTaille(taille, el){
   document.getElementById('error-taille').style.display='none';
 }
 
-function addPanier(id){
+async function addPanier(id){
   if(Number(window.produitActuel?.stock ?? window.produitActuel?.quantite ?? 1) === 0){
     alert('Ce produit est en rupture de stock');
     return;
   }
 
-  const p = PRODUCTS_DB[id] || getProduitAdmin(id);
+  let p = window.produitActuel;
+  if(!p){
+    // Si on ne l'a pas en mémoire, on va le chercher dans supabase
+    p = await getProduitSupabase(id);
+  }
+  if(!p){
+    // Dernière chance, les vieux produits
+    p = (typeof PRODUCTS_DB !== "undefined" ? PRODUCTS_DB[id] : null) || getProduitAdmin(id);
+  }
   if(!p){ alert("Produit non trouvé"); return; }
 
   // Est-ce que ce produit a vraiment des tailles / couleurs ?
