@@ -187,6 +187,7 @@ async function chargerProduits(){
     .from('produits')
     .select('*')
     .order('id', { ascending: false });
+  localStorage.setItem('dn_produits', JSON.stringify(data));
 
   if(error){ console.log(error); alert("Erreur Supabase : " + error.message); return; }
   produits = data.map(fromDB);
@@ -212,15 +213,12 @@ async function sauvegarderProduit(produit){
 // --- Supprimer dans Supabase ---
 async function supprimerProduit(id){
   if(!confirm("Supprimer ce produit, Mr ?")) return;
-
   // 1. On enlève "admin-" devant, et on remet en nombre, parce que Supabase veut "43", pas "admin-43"
   const vraiId = String(id).replace("admin-", "");
   const idPourSupabase = isNaN(Number(vraiId)) ? vraiId : Number(vraiId);
-
   // 2. On supprime dans Supabase avec le vrai id
   const { error } = await supabaseClient.from('produits').delete().eq('id', idPourSupabase);
   if(error) return alert(error.message);
-
   // 3. On recharge depuis Supabase, pour voir que c'est bien parti
   await chargerProduits();
 }
@@ -560,3 +558,32 @@ if (champRecherche && boxForm) {
 }
 
 afficherProduits();
+
+// --- BRANCHEMENT DES FILTRES, Store : Rupture / Critique / Section ---
+// 1. Les boutons Rupture / Critique
+document.querySelectorAll('.filter-btn[data-filtre]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const choix = btn.dataset.filtre; // "rupture" ou "critique" ou "tous"
+
+    // Si on reclique sur le même, on enlève le filtre
+    filtreActuel = (filtreActuel === choix) ? "tous" : choix;
+
+    // On met le bouton actif en couleur, pour voir lequel est choisi
+    document.querySelectorAll('.filter-btn[data-filtre]').forEach(b => b.classList.remove('actif'));
+    if(filtreActuel !== "tous") btn.classList.add('actif');
+
+    afficherProduits();
+  });
+});
+
+// 2. Le select des sections
+document.getElementById('filtreSection')?.addEventListener('change', (e) => {
+  window.sectionFiltre = e.target.value; // "tous" ou "Nos chaussures", etc.
+  afficherProduits();
+});
+
+// 3. La recherche, si tu as un champ recherche
+document.getElementById('searchProduit')?.addEventListener('input', (e) => {
+  recherche = e.target.value;
+  afficherProduits();
+});

@@ -67,6 +67,29 @@
 <div id="produit-root"></div>
 
 <script>
+// On prend TOUTES les photos, que ce soit un tableau, un texte avec virgule, ou un lien
+function normaliserImagesProduit(p){
+  let liste = [];
+  // image : peut être ["rdc.jpg","rdc1.jpg"] ou "rdc.jpg,rdc1.jpg" ou "rdc.jpg"
+  if(Array.isArray(p.image)) liste.push(...p.image);
+  else if(typeof p.image === 'string' && p.image) liste.push(...p.image.split(','));
+  // images et images_details, au cas où
+  if(Array.isArray(p.images)) liste.push(...p.images);
+  if(Array.isArray(p.images_details)) liste.push(...p.images_details);
+  else if(typeof p.images_details === 'string' && p.images_details) liste.push(...p.images_details.split(','));
+  if(p.photo) liste.push(p.photo);
+
+  // On enlève les doublons et les vides
+  liste = [...new Set(liste.map(s => String(s).trim()).filter(Boolean))];
+
+  // Si c'est un lien https, on le garde tel quel, sinon on met imgs/ devant
+  return liste.map(nom => {
+    if(nom.startsWith('http') || nom.startsWith('data:') || nom.startsWith('blob:')) return nom;
+    return "imgs/" + nom.replace("imgs/", "").replace(/^\.\.\//, "");
+  });
+}
+
+
 // ===== NOUVEAU : Chercher le produit dans Supabase =====
 async function getProduitSupabase(id){
   // Si l'id c'est "admin-12", on prend juste "12"
@@ -85,7 +108,7 @@ async function getProduitSupabase(id){
 
   // On convertit le format Supabase -> format produit.html
   // Supabase garde juste le nom : "rdc.jpg", on remet "imgs/rdc.jpg" pour afficher
-  const imagesSupabase = (data.image || []).map(nom => "imgs/" + String(nom).replace("imgs/", ""));
+  const imagesSupabase = normaliserImagesProduit(data);
 
   return {
     id: id,
@@ -129,7 +152,7 @@ function getProduitAdmin(id){
       const map = { 'Blanc':'white', 'Noir':'black', 'Rouge':'red', 'Bleu':'blue', 'Vert':'green', 'Beige':'beige', 'Gris':'#777', 'Jaune':'yellow', 'Rose':'pink', 'Marron':'brown', 'Choco':'rgb(43,31,31)' };
       return { nom: nomCouleur, code: map[nomCouleur] || nomCouleur.toLowerCase() };
     }),
-    images: (p.images && p.images.length ? p.images.filter(Boolean).map(img => "imgs/" + String(img).replace("imgs/", "").replace(/^\.\.\//, "")) : [p.photo ? "imgs/" + String(p.photo).replace("imgs/", "") : 'imgs/default.jpg']),
+    images: (() => { const imgs = normaliserImagesProduit(p); return imgs.length ? imgs : ['imgs/default.jpg'];})(),
     stock: p.stock,
     genre: p.genre,
     categorie: p.categorie

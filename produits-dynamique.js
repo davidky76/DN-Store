@@ -53,6 +53,15 @@ function normaliserSection(c){
   return s.replace("nos ", "").replace("les ", "").trim();
 }
 
+// Si c'est un lien Supabase, on le garde tel quel, sinon on met imgs/ devant
+function corrigerPhotoListe(photo){
+  if(!photo) return 'imgs/default.jpg';
+  //Je ne prend que la première photo avant la virgule, c'est la principale
+  let p = String(photo).split(',')[0].trim();
+  if(p.startsWith('http') || p.startsWith('data:') || p.startsWith('blob:')) return p;
+  return 'imgs/' + p.replace('imgs/', '').replace(/^\/+/, '');
+}
+
 function creerArticleAdmin(p){
   const id = "admin-" + p.id;
   const prixUSD = Number(p.prix);
@@ -60,7 +69,7 @@ function creerArticleAdmin(p){
   const dispo = p.stock === 0 ? '<span style="color:#e63944;font-weight:700">RUPTURE</span>' : p.stock <= 5 ? `<span style="color:#f59e0b;font-weight:700">Plus que ${p.stock} en stock</span>` : `<span style="color:#16a34a">En stock</span>`;
   return `
   <article class="product-cart" id="${id}" data-categorie="${normaliserSection(p.categorie)}" data-section="${normaliserSection(p.categorie)}" data-sous="${String(p.sous_categorie || "").toLowerCase()}">
-    <a href="produit.html?id=${id}"><img src="imgs/${String(p.image || p.photo || '').replace('imgs/', '')} " alt="${p.nom}" onerror="this.src='imgs/default.jpg'"></a>
+    <a href="produit.html?id=${id}"><img src="${corrigerPhotoListe(p.image || p.photo)}" alt="${p.nom}" onerror="this.onerror=null;this.src='imgs/default.jpg'"></a>
     <div class="product-info">
       <h3>${p.nom} <span style="font-size:11px;background:#f1f3f6;padding:3px 8px;border-radius:20px">NOUVEAU</span></h3>
       <p class="desc">${p.description || ''}</p>
@@ -70,7 +79,7 @@ function creerArticleAdmin(p){
       <span class="nouveau-prix">${prixUSD} $ / ${prixFC} FC</span>
     </div>
     <a href="produit.html?id=${id}" class="btn-voir">Voir les detailles</a>
-    <button type="button" class="btn-heart" data-wish-id="${id}" data-nom="${p.nom}" data-prix="${prixUSD}" data-img="${p.image || p.photo}">
+    <button type="button" class="btn-heart" data-wish-id="${id}" data-nom="${p.nom}" data-prix="${prixUSD}" data-img="${corrigerPhotoListe(p.image || p.photo)}">
       <svg class="heart-outline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
       <svg class="heart-filled" viewBox="0 0 24 24" width="18" height="18" fill="#e63946" style="display:none"><path d="M12 21s-6.5-4.35-9-8.5A5.5 5.5 0 0 1 12 7a5.5 5.5 0 0 1 9 5.5c-2.5 4.15-9 8.5-9 8.5z"/></svg>
     </button>
