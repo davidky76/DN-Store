@@ -32,7 +32,8 @@
 async function envoyerPhotoSurSupabase(fichier){
   if(!fichier) return null;
   // On donne un nom unique, pour ne pas écraser une autre photo
-  const nomUnique = Date.now() + "_" + fichier.name;
+  const nomPropre = fichier.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const nomUnique = Date.now() + "_" + nomPropre;
 
   // 1. On envoie le fichier dans le bucket "produits"
   const { error } = await supabaseClient.storage
@@ -79,6 +80,38 @@ function compresserImage(file, callback){
 }
 
 
+
+
+
+// On compresse pour ENVOYER, pas juste pour l'aperçu : 800px max, qualité 0.7
+function compresserPourEnvoi(file){
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 800;
+        let w = img.width, h = img.height;
+        if(w > max || h > max){
+          const ratio = Math.min(max / w, max / h);
+          w = Math.round(w * ratio); h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        canvas.toBlob((blob) => {
+          // On garde le même nom, mais avec la petite taille
+          resolve(new File([blob], file.name, { type: 'image/jpeg' }));
+        }, 'image/jpeg', 0.7);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+  
+
+
  
  
  function brancherPhoto(num){
@@ -113,8 +146,9 @@ async function photoFinale(num, ancienne){
   const inputFile = document.getElementById(num === 1 ? 'photoInput' : 'photoInput' + num);
   const fichier = inputFile ? inputFile.files[0] : null;
   if(fichier){
-    const url = await envoyerPhotoSurSupabase(fichier);
-    if(url) return url; // lien Storage, ex : https://...supabase.co/...
+    const petitFichier = await compresserPourEnvoi(fichier); // 3mo à 80ko
+    const url = await envoyerPhotoSurSupabase(petitFichier);
+    if(url) return url;
   }
   return getPhoto(num) || ancienne || ""; // sinon, juste le nom que tu as tapé
 }
@@ -147,11 +181,10 @@ function fromDB(p){
     sous_categorie: p.sous_categorie || "",
     genre: p.genre,
     description: p.description || "",
-    // Tes photos : image = tes 4 photos ensemble
-    // Si image est vide, on prend photo2, photo3, photo4 en secours
-    images: (p.image || []).map(nom => String(nom).replace("imgs/", "")),
-    photo: (p.image && p.image[0] ? String(p.image[0]).replace("imgs/", "") : ""),
-    tailles: p.tailles || [], // <-- AVEC un S, comme dans Supabase
+    // Si image est un texte "rdc.jpg", on le met en tableau, si c'est déjà un tableau, on le garde
+    images: (Array.isArray(p.image) ? p.image : (p.image ? String(p.image).split(',') : [])).map(nom => String(nom).trim()).filter(Boolean),
+    photo: (Array.isArray(p.image) ? p.image[0] : p.image) || "",
+    tailles: p.tailles || [],
     couleurs: p.couleurs || []
   };
 }
@@ -175,7 +208,7 @@ function toDB(p){
     sous_categorie: p.sous_categorie || null,
     genre: p.genre,
     description: p.description,
-    image: (p.images || []).map(nom => String(nom).replace("imgs/", "").trim()).filter(Boolean), // tes 4 photos en un seul tableau
+    image: (p.images || []).map(nom => String(nom).trim()).filter(Boolean), // tes 4 photos en un seul tableau
     tailles: p.tailles, // <-- AVEC un S
     couleurs: p.couleurs,
   };
@@ -267,15 +300,19 @@ form.addEventListener('submit', async (e)=>{
   //Si pas de nouvelles photos, on garde l'ancienne
   // // ===== Si tu as choisi un FICHIER, on l'envoie dans Storage, sinon on garde le nom tapé =====
 
-const photo = await photoFinale(1, anciennesImages[0]);
-const images = [
+// On prend le bouton du formulaire, peu importe son type ou son id
+const btn = form.querySelector('button');
+const texteOriginal = btn ? btn.textContent : "";
+if(btn){ btn.disabled = true; btn.textContent = "Envoi en cours..."; }
+  
+const images = (await Promise.all([
   await photoFinale(1, anciennesImages[0]),
   await photoFinale(2, anciennesImages[1]),
   await photoFinale(3, anciennesImages[2]),
   await photoFinale(4, anciennesImages[3]),
-].filter(p => p !== '')
-.map(nom => String(nom).replace("imgs/", "").trim());
+])).filter(p => p !== '').map(nom => String(nom).trim()); //On ne coupe plus imgs/ on garde le lien tel quel const ok
 
+const photo = images[0] || ""; // La principale c'est la première
 
   if(!nom || !prix || stock < 0){ alert("Remplis nom, prix et stock"); return; }
 
@@ -325,6 +362,7 @@ photoBase64 = "";
 });
 
 const ok = await sauvegarderProduit(nouveauProduit);
+if(btn){ btn.disabled = false; btn.textContent = texteOriginal; }
 if(!ok) return; // Si ça a échoué, on s'arrête, on n'affiche pas "Succès"
 
 idEnCours = null;
