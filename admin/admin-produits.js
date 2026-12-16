@@ -121,6 +121,8 @@ function compresserPourEnvoi(file){
   if(!inputFile) return;
   inputFile.addEventListener('change', e => {
   const file = e.target.files[0];
+  const nomSpan = document.getElementById('nomFichier' + num);
+  if(nomSpan) nomSpan.textContent = file.name; 
   if(!file) return;
 
   // On compresse la photo pour ne pas remplir le stockage
@@ -557,14 +559,19 @@ if(selectCat && selectSous){
     // On remet à zéro
     selectSous.value = "";
 
-    // Si la grande section n'a pas de sous-section, on cache tout le menu
-    // Ex : Nos polos, Nos tricots, Nos hauts... n'ont pas de sous-section
-    if(catChoisie === "Nos chaussures" || catChoisie === "Accessoires"){
-      selectSous.parentElement.style.display = "block";
-      selectSous.style.display = "block";
-    } else {
-      selectSous.style.display = "none";
-    }
+    // Maintenant TOUTES les sections ont des sous-sections, on montre toujours le petit champ
+const champSous = document.getElementById("champSousCategorie");
+if(champSous) champSous.style.display = "block";
+selectSous.style.display = "block";
+
+// Sécurité : si vraiment une section n'a pas encore de sous-section, on cache JUSTE le petit champ, pas tout le formulaire
+let nbVisibles = 0;
+selectSous.querySelectorAll("option").forEach(opt => {
+  if(opt.value !== "" && opt.style.display !== "none") nbVisibles++;
+});
+if(nbVisibles === 0 && champSous){
+  champSous.style.display = "none";
+}
   });
 }
 
@@ -624,4 +631,26 @@ document.getElementById('filtreSection')?.addEventListener('change', (e) => {
 document.getElementById('searchProduit')?.addEventListener('input', (e) => {
   recherche = e.target.value;
   afficherProduits();
+});
+
+// MENU MOBILE - HAMBURGER
+const sidebar = document.getElementById('sidebar');
+const btnMenu = document.getElementById('btnMenu');
+const btnClose = document.getElementById('btnClose');
+const overlay = document.getElementById('overlay');
+
+btnMenu?.addEventListener('click', () => {
+  sidebar.classList.add('open');
+  overlay.classList.add('show');
+});
+function fermerMenu(){
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
+}
+btnClose?.addEventListener('click', fermerMenu);
+overlay?.addEventListener('click', fermerMenu);
+
+// Quand on clique sur un lien du menu sur mobile, on ferme le menu
+document.querySelectorAll('.sidebar nav a').forEach(lien => {
+  lien.addEventListener('click', fermerMenu);
 });

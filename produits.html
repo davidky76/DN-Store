@@ -6,6 +6,19 @@
         <link rel="stylesheet" href="style.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <script src="dn.js"></script>
+        <style>
+        .annonce-arrivage{
+          grid-column: 1 / -1;
+          background: #111;
+          color: #fff;
+          border-radius: 16px;
+          padding: 40px 20px;
+          text-align: center;
+        }
+        .annonce-arrivage h3{ margin: 0 0 8px; }
+        .annonce-arrivage p{ opacity: .85; }
+        .annonce-arrivage .btn-voir{ background: #fff; color: #111; margin-top: 12px; display: inline-block; }
+        </style>
     </head>
     <body>
       <header>
@@ -81,29 +94,52 @@
 
             <!--Catégorie polos-->
             <section id="polos" class="products-category">
+              <!-- ===== 1 SEULE GRANDE AFFICHE, elle change toute seule ===== -->
               <div class="category-head">
                 <div class="category-head-top">
                   <div>
-                    <span class="cat-kicker">COLLECTION HOMME • ÉDITION 2026</span>
-                    <h2>NOS POLOS</h2>
+                    <span class="cat-kicker">>COLLECTION HOMME • ÉDITION 2026</span>
+                    <h2 id="titre-polos">NOS POLOS</h2>
                   </div>
-                  <span class="badge-taille">Tailles S - M - L - XL</span>
+                  <span class="badge-taille" id="prix-polos">Dès 5$ à 12$</span>
                 </div>
-                <p class="category-desc">Des polos en coton premium, coupe réguliECHE & PLUIEre et finitions soignées. Idéal pour le quotidien, le bureau ou vos sorties à Butembo. Choisissez votre marque, couleur et taille.</p>
+                <p class="category-desc" id="desc-polos">Des polos en coton premium, coupe réguliECHE & PLUIEre et finitions soignées. Idéal pour le quotidien, le bureau ou vos sorties à Butembo. Choisissez votre marque, couleur et taille.</p>
+                <div class="desc-tags" id="tags-polos"></div>
               </div>
-                <div class="products-grid">
-                  
-                </div>
+
+              <!-- ===== BOUTONS AUTONOMES, en dessous de l'affiche ===== -->
+              <div class="sub-filtres">
+                <button class="sub-btn active" data-filtre-sous="tout" data-section="polos">Tout</button>
+                <button class="sub-btn" data-filtre-sous="rayes" data-section="polos">Rayés</button>
+                <button class="sub-btn" data-filtre-sous="mancheslongues" data-section="polos">Manches longues</button>
+                <button class="sub-btn" data-filtre-sous="maillot" data-section="polos">Maillot</button>
+                <button class="sub-btn" data-filtre-sous="premium" data-section="polos">Premium</button>
+              </div>
+              <div class="products-grid"></div>
             </section>
 
             <!--Catégory tricots-->
             <section id="tricots" class="products-category">
+              <!-- ===== 1 SEULE GRANDE AFFICHE, elle change toute seule ===== -->
               <div class="category-head">
                 <div class="category-head-top">
-                  <div><span class="cat-kicker">MAILLE PREMIUM • DOUCEUR GARANTIE</span><h2>NOS TRICOTS</h2></div>
-                  <span class="badge-taille">Tailles unique & standard</span>
+                  <div>
+                    <span class="cat-kicker">MAILLE PREMIUM • DOUCEUR GARANTIE</span>
+                    <h2 id="titre-tricots">NOS TRICOTS</h2>
+                  </div>
+                  <span class="badge-taille" id="prix-tricots">Dès 7$ à 30$</span>
                 </div>
-                <p class="category-desc">Mailles fines et epaisses, col rond ou col roulé. La chaleur sans le poids, parfait pour vos soirées fraîches et vos looks street élégant.</p>
+                <p class="category-desc" id="desc-tricots">Mailles fines et epaisses, col rond ou col roulé. La chaleur sans le poids, parfait pour vos soirées fraîches et vos looks street élégant.</p>
+                <div class="desc-tags" id="tags-tricots"></div>
+              </div>
+
+              <!-- ===== BOUTONS AUTONOMES, en dessous de l'affiche ===== -->
+              <div class="sub-filtres">
+                <button class="sub-btn active" data-filtre-sous="tout" data-section="tricots">Tout</button>
+                <button class="sub-btn" data-filtre-sous="gilet" data-section="tricots">Gilets / cardigean</button>
+                <button class="sub-btn" data-filtre-sous="colrond" data-section="tricots">Col rond</button>
+                <button class="sub-btn" data-filtre-sous="colroule" data-section="tricots">Col roule</button>
+                <button class="sub-btn" data-filtre-sous="maillefine" data-section="tricots">Mailles fines</button>
               </div>
                 <div class="products-grid">
                     <article class="product-cart" id="tricot-sorf" data-categorie="homme">
@@ -168,13 +204,26 @@
             </section>
 
             <!--Category hauts-->
-            <section id="hauts" class="products-category"> 
+            <section id="hauts" class="products-category">
+              <!-- ===== 1 SEULE GRANDE AFFICHE, elle change toute seule ===== -->
               <div class="category-head">
                 <div class="category-head-top">
-                  <div><span class="cat-kicker">TOPS • ESSENTIELS DU QUOTIDIEN</span><h2>NOS HAUTS</h2></div>
-                  <span class="badge-taille">S - M - L - XL</span>
+                  <div>
+                    <span class="cat-kicker">TOPS • ESSENTIELS DU QUOTIDIEN</span>
+                    <h2 id="titre-hauts">NOS HAUTS</h2>
+                  </div>
+                  <span class="badge-taille" id="prix-hauts">Dès 5$ à 30$</span>
                 </div>
-                <p class="category-desc">L'essentiel de vos dressing : T-shirt premium, chemises soignées et polos iconique. Des basiques qui relECHE & PLUIEvent n'importe quelle tenue.</p>
+                <p class="category-desc" id="desc-hauts">L'essentiel de vos dressing : T-shirt premium, chemises soignées et polos iconique. Des basiques qui relECHE & PLUIEvent n'importe quelle tenue.</p>
+                <div class="desc-tags" id="tags-hauts"></div>
+              </div>
+
+              <!-- ===== BOUTONS AUTONOMES, en dessous de l'affiche ===== -->
+              <div class="sub-filtres">
+                <button class="sub-btn active" data-filtre-sous="tout" data-section="hauts">Tout</button>
+                <button class="sub-btn" data-filtre-sous="tshirt" data-section="hauts">T-shirt</button>
+                <button class="sub-btn" data-filtre-sous="chemise" data-section="hauts">Chemises</button>
+                <button class="sub-btn" data-filtre-sous="sweat" data-section="hauts">Hoodies / sweats</button>
               </div>
                 <div class="products-grid"> 
                   <article class="product-cart" id="jeans-marque" data-categorie="homme"> 
@@ -216,12 +265,26 @@
             </section>
 
             <section id="bas" class="products-category">
+              <!-- ===== 1 SEULE GRANDE AFFICHE, elle change toute seule ===== -->
               <div class="category-head">
                 <div class="category-head-top">
-                  <div><span class="cat-kicker">BOTTONS • COUPE PARFAITE</span><h2>NOS BAS</h2></div>
-                  <span class="badge-taille">28 à 42 • Slim & Regular</span>
+                  <div>
+                    <span class="cat-kicker">BOTTONS • COUPE PARFAITE</span>
+                    <h2 id="titre-bas">NOS BAS</h2>
+                  </div>
+                  <span class="badge-taille" id="prix-bas">Dès 5$ à 18$</span>
                 </div>
-                <p class="category-desc">Jeans brut, chinos et pantalons cargo. Coupe ajoutée, confort toute la journée et finitions solides pour un style qui dure.</p>
+                <p class="category-desc" id="desc-bas">Jeans brut, chinos et pantalons cargo. Coupe ajoutée, confort toute la journée et finitions solides pour un style qui dure.</p>
+                <div class="desc-tags" id="tags-bas"></div>
+              </div>
+
+              <!-- ===== BOUTONS AUTONOMES, en dessous de l'affiche ===== -->
+              <div class="sub-filtres">
+                <button class="sub-btn active" data-filtre-sous="tout" data-section="bas">Tout</button>
+                <button class="sub-btn" data-filtre-sous="jeans" data-section="bas">Jeans</button>
+                <button class="sub-btn" data-filtre-sous="classique" data-section="bas">Classiques</button>
+                <button class="sub-btn" data-filtre-sous="tissus" data-section="bas">Tissus</button>
+                <button class="sub-btn" data-filtre-sous="shorts" data-section="bas">Shorts</button>
               </div>
                 <div class="products-grid">
                     <article class="product-cart" id="jeans-grec" data-categorie="homme">
@@ -263,12 +326,25 @@
             </section>
 
             <section id="costumes" class="products-category">
+              <!-- ===== 1 SEULE GRANDE AFFICHE, elle change toute seule ===== -->
               <div class="category-head">
                 <div class="category-head-top">
-                  <div><span class="cat-kicker">OUTERWEAR • SAISON SECHE & PLUIE</span><h2>NOS VESTE</h2></div>
-                  <span class="badge-taille">Tailles S - M - XL - XXL</span>
+                  <div>
+                    <span class="cat-kicker">OUTERWEAR • SAISON SECHE & PLUIE</span>
+                    <h2 id="titre-costumes">NOS COSTUMES</h2>
+                  </div>
+                  <span class="badge-taille" id="prix-costumes">Dès 20$ à 135$</span>
                 </div>
-                <p class="category-desc">Coupes modernes, tissus résistant et doublures confortables. Bomber, denim ou blazer décontracté pour affronter Butembo avec style.</p>
+                <p class="category-desc" id="desc-costumes">Coupes modernes, tissus résistant et doublures confortables. Bomber, denim ou blazer décontracté pour affronter Butembo avec style.</p>
+                <div class="desc-tags" id="tags-costumes"></div>
+              </div>
+
+              <!-- ===== BOUTONS AUTONOMES, en dessous de l'affiche ===== -->
+              <div class="sub-filtres">
+                <button class="sub-btn active" data-filtre-sous="tout" data-section="costumes">Tout</button>
+                <button class="sub-btn" data-filtre-sous="complet" data-section="costumes">Costumes complet</button>
+                <button class="sub-btn" data-filtre-sous="qatar" data-section="costumes">Qatar</button>
+                <button class="sub-btn" data-filtre-sous="manteau" data-section="costumes">Manteau</button>
               </div>
                 <div class="products-grid">
                     <article class="product-cart" id="veste-complet" data-categorie="homme">
@@ -300,18 +376,24 @@
             </section>
 
             <section id="chaussures" class="products-category">
+              <!-- ===== 1 SEULE GRANDE AFFICHE, elle change toute seule ===== -->
               <div class="category-head">
                 <div class="category-head-top">
-                  <div><span class="cat-kicker">FOOTWEAR • OPEN SHOWS</span><h2>NOS CHAUSSURES</h2></div>
-                  <span class="badge-taille">Pointures 38 - 45</span>
+                  <div>
+                    <span class="cat-kicker">FOOTWEAR • OPEN SHOWS</span>
+                    <h2 id="titre-chaussures">Toutes nos chaussures</h2>
+                  </div>
+                  <span class="badge-taille" id="prix-chaussures">Dès 5$ à 35$</span>
                 </div>
-                <p class="category-desc">Confort & durabilité</p>
-                <div class="sub-filtres">
-                  <button class="sub-btn active" data-filtre-sous="tout" data-section="chaussures">Tout</button>
-                  <button class="sub-btn" data-filtre-sous="fermees" data-section="chaussures">Chaussures fermées</button>
-                  <button class="sub-btn" data-filtre-sous="sandales" data-section="chaussures">Sandales</button>
-                </div>
-                <div id="desc-chaussures" class="desc-sous-section"></div>
+                <p class="category-desc" id="desc-chaussures">Sneakers, mocassins, derbies et sandales. Tout ce qu'il faut pour marcher, travailler et sortir, avec style et sans se ruiner.</p>
+                <div class="desc-tags" id="tags-chaussures"></div>
+              </div>
+
+              <!-- ===== BOUTONS AUTONOMES, en dessous de l'affiche ===== -->
+              <div class="sub-filtres">
+                <button class="sub-btn active" data-filtre-sous="tout" data-section="chaussures">Tout</button>
+                <button class="sub-btn" data-filtre-sous="fermees" data-section="chaussures">Chaussures fermées</button>
+                <button class="sub-btn" data-filtre-sous="sandales" data-section="chaussures">Sandales</button>
               </div>
               <div class="products-grid">
                     <article class="product-cart" id="chaussures-fermer"  data-categorie="standard" data-sous="fermees" data-section="chaussures">
@@ -336,11 +418,13 @@
 
             <section id="accessoires" class="products-category">
               <div class="category-head">
-                <div class="category-head-top">
+                <div class="top-categorie-sections">
+                  <div class="category-head-top">
                   <div><span class="cat-kicker">ACCESSOIRES • LUXE ADORABLE</span><h2>ACCESSOIRES</h2></div>
                   <span class="badge-taille">Cravates • Montres • Ceintures</span>
                 </div>
                 <p class="category-desc">Les detailles fait l'homme. Cravates soyeuses, montre style Rolex - Hublot, ceintures cuir et portefeuilles, Pour passer de simple à distingué.</p>
+                </div>
                 <div class="sub-filtres">
                   <button class="sub-btn active" data-filtre-sous="tout" data-section="accessoires">Tout</button>
                   <button class="sub-btn" data-filtre-sous="cravates" data-section="accessoires">Cravates</button>
@@ -705,109 +789,95 @@ window.addEventListener('load', () => {
   }
 });
 
- // ===== DESCRIPTIONS PAR SOUS-SECTION =====
+
+// ===== DESCRIPTIONS PAR SOUS-SECTION =====
 const DESCRIPTIONS = {
   chaussures: {
-    tout: {
-      titre: "Toutes nos chaussures",
-      texte: "Sneakers, mocassins, derbies et sandales. Tout ce qu'il faut pour marcher, travailler et sortir, avec style et sans te ruiner.",
-      prix: "Dès 5$ à 35$",
-      tags: ["Sneakers", "Sandales", "Cuir", "Confort"]
-    },
-    fermees: {
-      titre: "Chaussures fermées",
-      texte: "Sneakers, mocassins et derbies. Semelle confort, cuir et toiles de qualité  pour marcher, travailler et sortir sans compromis.",
-      prix: "Dès 10$ à 35$",
-      tags: ["Sneakers", "Mocassins", "Derbies", "Cuir"]
-    },
-    sandales: {
-      titre: "Sandales",
-      texte: "Respirantes, légères et robustes: Pour la maison, la ville ou un promenade. Style décontracté avec maintien parfait.",
-      prix: "Dès 5$ à 15$",
-      tags: ["Léger", "Été", "Confort", "Quotidien"]
-    }
+    tout: { titre: "Nos chaussures", texte: "Sneakers, mocassins, derbies et sandales. Tout ce qu'il faut pour marcher, travailler et sortir, avec style et sans se ruiner.", prix: "Dès 5$ à 35$", tags: ["Sneakers","Sandales","Cuir","Confort"] },
+    fermees: { titre: "Chaussures fermées • Nos chaussures", texte: "Sneakers, mocassins et derbies. Semelle confort, cuir et toiles de qualité, pour marcher, travailler et sortir sans compromis.", prix: "Dès 10$ à 35$", tags: ["Sneakers","Mocassins","Derbies","Cuir"] },
+    sandales: { titre: "Sandales • Nos chaussures", texte: "Respirantes, légères et robustes. Pour la maison, la ville ou en promenade. Style décontracté avec maintien parfait.", prix: "Dès 5$ à 15$", tags: ["Léger","Été","Confort","Quotidien"] }
   },
   accessoires: {
-    tout: {
-      titre: "Tous nos accessoires",
-      texte: "La touche finale qui change tout.Cravates, ceintures, casquettes, sacs et montres pour compléter ton look DN-Store.",
-      tags: ["Cravates", "Ceintures", "Casquettes", "Sacs", "Montres"]
-    },
-
-    cravates: {
-      titre: "Cravates",
-      texte: "Cravates élégantes, en satin et soie, nouées à la perfection. La touche finale qui donne du caractère à ton costume, pour le travail ou grandes cérémonies.",
-      prix: "Dès 5$ à 12$",
-    },
-    ceintures: {
-      titre: "Ceintures",
-      texte: "Cuir véritable et boucles solides. Pour tenir ton pantalon avec classe, du quotidien au costume.",
-      prix: "Dès 5$ à 12$",
-    },
-    casquettes: {
-      titre: "Casquettes",
-      texte: "Protège-toi du soleil avec style. Casquettes simples, sport et street, pour tous les jours.",
-      prix: "Dès 4$ à 10$",
-    },
-    sacs: {
-      titre: "Sacs",
-      texte: "Sacs à dos, sacoches et pochettes. Pour porter tes affaires avec style, à l'école, au travail, en voyage.",
-    },
-    montres: {
-      titre: "Montres",
-      texte: "L'heure, avec élégance. Montres simples et classiques qui finissent ton look en beauté.",
-    }
-  }
+    tout: { titre: "Nos accessoires", texte: "La touche finale qui change tout. Cravates, ceintures, casquettes, sacs et montres pour compléter ton look DN-Store.", prix: "Dès 3$ à 25$", tags: ["Cravates","Ceintures","Casquettes","Sacs","Montres"] },
+    cravates: { titre: "Cravates • ccessoires", texte: "Cravates élégantes, en satin et soie, nouées à la perfection. La touche finale qui donne du caractère à ton costume, pour le travail ou grandes cérémonies.", prix: "Dès 3$ à 8$", tags: ["Cravates presidentiel","En foulard","Quotidien","Noeud"] },
+    ceintures: { titre: "Ceintures • accessoires", texte: "Cuir véritable et boucles solides. Pour tenir ton pantalon avec classe, du quotidien au costume", prix: "Dès 3$ à 10$", tags: ["Cuir pure","Bleind","Tissage"] },
+    casquettes: { titre: "Casquetes • accessoires", texte: "Protège-toi du soleil avec style. Casquettes simples, sport et street, pour tous les jours.", prix: "Dès 3$ à 8$", tags: ["Classique","Sportif","Bob","Bolivar","Bavelot"] },
+    sacs: { titre: "Sacs • accessoires", texte: "Sacs à dos, sacoches et pochettes. Pour porter tes affaires avec style, à l'école, au travail, en voyage.", prix: "Dès 10$ à 35$", tags: ["Voyage","Shopping","Cartable","Classique"] },
+    montres: { titre: "Montres • accessoires", texte: "L'heure, avec élégance. Montres simples et classiques qui finissent ton look en beauté.", prix: "Dès 10$ à 85$", tags: ["ROLEX","HUBLOT","QUARTZ","Classique"] }
+    // Tu ajoutes ici tes sous-sections accessoires, pareil
+  },
+  costumes: {
+    tout: { titre: "Tous nos costumes", texte: "Costumes complets, Qatar et manteau. Pour le mariage, le travail, les cérémonies et les grands jours. Élégance DN-Store, sans se ruiner.", prix: "Dès 25$ à 180$", tags: ["Mariage","Travail","Cérémonie","Élégance"] },
+    complet: { titre: "Costumes complets • Nos costumes", texte: "Veste + pantalon, 2 pièces ou 3 pièces avec gilet. Coupe propre, tissu qui tient, tombe bien sur le corps. Pour le mariage, le bureau et les cérémonies, tu es le patron.", prix: "Dès 35$ à 80$", tags: ["Mariage","Travail"] },
+    qatar: { titre: "Qatar • Nos costumes", texte: "La veste du haut, bien complète avec la chemise dedans, prête à porter. Sans pantalon, tu choisis ton pantalon à part, selon ton goût. Style col debout, coupe classe, pour les cérémonies, les fêtes et les grands jours. Tu es élégant, sans payer tout le costume.", prix: "Dès 25$ à 50$", tags: ["Veste du haut complete","Sans Pantalon"] },
+    manteau: { titre: "Manteau • Nos costumes", texte: "Manteau longs et chauds, coupe droite, tissu épais. Pour Butembo le soir, pour les voyages, pour les cérémonies en plein air. Tu restes chaud, et tu restes élégant.", prix: "Dès 25$ à 70$", tags: ["Chaud","Long","Hiver","Élégant"] }
+  },
+  bas: {
+  tout: { titre: "Tous nos bas", texte: "Jeans, classiques, G-Standard et shorts. Le bas qui finit ton look, qui tient bien et qui ne te lâche pas.", prix: "Dès 8$ à 25$", tags: ["Jeans","Classique","Shorts"] },
+  jeans: { titre: "Jeans • Nos bas", texte: "Jeans qui taille bien, qui ne se déchire pas, qui va avec tout. Avec un polo ou une chemise, tu es propre direct.", prix: "Dès 10$ à 25$", tags: ["Taille Bien","Solide","Tous Jours"] },
+  tissus: { titre: "Tissu • Nos bas", texte: "Le Tissu, coupe classe, tissu lourd, tombe parfait. Pour sortir, pour le travail, tu as l'air sérieux sans forcer.", prix: "Dès 12$ à 25$", tags: ["Classe","Tissu Lourd","Sortie"] },
+  classique: { titre: "Classique • Nos bas", texte: "Pantalon classique, propre, simple, élégant. Pour le bureau, le mariage, les cérémonies. Tu mets, tu es le patron.", prix: "Dès 10$ à 22$", tags: ["Bureau","Mariage","Élégant"] },
+  shorts: { titre: "Shorts • Nos bas", texte: "Léger, frais, confortable. Pour la chaleur de Butembo, pour la maison, pour sortir vite. Tu respires, tu es à l'aise.", prix: "Dès 8$ à 15$", tags: ["Léger","Été","Confort"] }
+},
+hauts: {
+  tout: { titre: "Tous nos hauts", texte: "T-shirts, chemises et hoodies. Le haut qui change tout ton look, en une seconde.", prix: "Dès 5$ à 20$", tags: ["T-Shirt","Chemise","Hoodies"] },
+  tshirt: { titre: "T-Shirts • Nos hauts", texte: "T-shirt propre, coton doux, qui ne se déforme pas. Avec un jeans, tu es prêt. Simple, mais propre.", prix: "Dès 5$ à 12$", tags: ["Coton","Simple","Tous Jours"] },
+  chemise: { titre: "Chemises • Nos hauts", texte: "Chemise qui taille bien, col qui tient, tissu qui ne froisse pas trop. Pour le travail, l'église, le mariage. Tu es respecté.", prix: "Dès 8$ à 20$", tags: ["Travail","Mariage","Classe"] },
+  sweat: { titre: "Hoodies / Sweats • Nos hauts", texte: "Chaud, doux, avec capuche. Pour Butembo le soir, pour le voyage, pour être à l'aise. Style jeune, style propre.", prix: "Dès 10$ à 20$", tags: ["Chaud","Capuche","Cagoule"] }
+},
+tricots: {
+  tout: { titre: "Tous nos tricots", texte: "Col rond, col roulé, mailles fines et gilets. Chaud, doux, élégant. L'hiver de Butembo n'a qu'à bien se tenir.", prix: "Dès 8$ à 22$", tags: ["Chaud","Doux","Élégant"] },
+  colrond: { titre: "Col Rond • Nos tricots", texte: "Tricot col rond, simple, doux, qui va avec tout. Avec une chemise en dessous, tu es classe direct.", prix: "Dès 8$ à 18$", tags: ["Simple","Doux","Tous Jours"] },
+  colroule: { titre: "Col Roulé • Nos tricots", texte: "Col roulé, chaud, qui protège le cou. Pour le soir, pour les cérémonies. Tu as l'air sérieux, l'air riche.", prix: "Dès 10$ à 22$", tags: ["Chaud","Classe","Soir"] },
+  maillefine: { titre: "Mailles Fines • Nos tricots", texte: "Maille fine, légère, qui ne gratte pas. Pour ceux qui veulent être chauds sans être lourds. Propre et léger.", prix: "Dès 9$ à 20$", tags: ["Léger","Doux","Propre"] },
+  gilet: { titre: "Gilets • Nos tricots", texte: "Gilet sans manches, à mettre sur chemise ou polo. Ça finit ton look, ça te rend patron. Simple, mais très classe.", prix: "Dès 8$ à 18$", tags: ["Sans Manches","Sur Chemise","Classe"] }
+},
+polos: {
+  tout: { titre: "Tous nos polos", texte: "Rayés, maillots, manches longues et premium. Le polo qui te rend propre, même sans effort.", prix: "Dès 6$ à 20$", tags: ["Rayés","Manche Longue","Premium"] },
+  rayes: { titre: "Rayés • Nos polos", texte: "Polo rayé, style jeune, style propre. Avec un jeans, tu es prêt pour sortir. Tu ne passes pas inaperçu.", prix: "Dès 6$ à 12$", tags: ["Jeune","Sortie","Style"] },
+  maillot: { titre: "Maillot / Vareuse • Nos polos", texte: "Maillot vareuse, léger, respirant, style footballeur. Pour le sport, pour sortir, pour être à l'aise. Tu es frais.", prix: "Dès 6$ à 15$", tags: ["Sport","Léger","Frais"] },
+  mancheslongues: { titre: "Manche Longue • Nos polos", texte: "Polo manche longue, qui couvre bien, qui tient chaud le soir. Pour le travail, pour sortir le soir. Propre et sérieux.", prix: "Dès 8$ à 15$", tags: ["Soir","Travail","Propre"] },
+  premium: { titre: "Premium • Nos polos", texte: "Polo premium, tissu lourd, col qui ne se déforme pas, finition luxe. Tu paies un peu plus, mais tu as l'air 10 fois plus cher.", prix: "Dès 12$ à 20$", tags: ["Luxe","Tissu Lourd","Premium"] }
+}
 };
 
 function afficherDescription(section, filtre){
-  const zone = document.getElementById("desc-" + section);
-  if(!zone) return;
-  const d = DESCRIPTIONS[section][filtre] || DESCRIPTIONS[section]["tout"];
-  zone.innerHTML = `
-    <div class="desc-top">
-      <span class="desc-prix">${d.prix}</span>
-      <h3>${d.titre}</h3>
-    </div>
-    <p>${d.texte}</p>
-  `;
-  // Petite animation : ça apparaît en douceur <div class="desc-tags">${d.tags.map(t => `<span>${t}</span>`).join("")}</div>
-  zone.classList.remove("show");
-  void zone.offsetWidth; // on relance l'animation
-  zone.classList.add("show");
+  const d = (DESCRIPTIONS[section] && DESCRIPTIONS[section][filtre]) || (DESCRIPTIONS[section] && DESCRIPTIONS[section]["tout"]);
+  if(!d) return;
+  const titre = document.getElementById("titre-" + section);
+  const desc = document.getElementById("desc-" + section);
+  const prix = document.getElementById("prix-" + section);
+  const tags = document.getElementById("tags-" + section);
+  if(titre) titre.textContent = d.titre;
+  if(desc) desc.textContent = d.texte;
+  if(prix) prix.textContent = d.prix;
+  if(tags) tags.innerHTML = d.tags.map(t => `<span>${t}</span>`).join("");
 }
 
-// ===== FILTRES SOUS-CATEGORIES + DESCRIPTION =====
-document.querySelectorAll('.sub-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
+document.querySelectorAll(".sub-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
     const section = btn.dataset.section;
     const filtre = btn.dataset.filtreSous;
-
-    document.querySelectorAll(`.sub-btn[data-section="${section}"]`).forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    // On corrige ici : c'était .product-cart, c'est .product-card avec un D
-    // Et on prend aussi les cartes qui ont data-categorie au lieu de data-section, pour être tranquille
-    document.querySelectorAll('.product-cart').forEach(carte => {
+    document.querySelectorAll(`.sub-btn[data-section="${section}"]`).forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".product-cart, .product-card").forEach(carte => {
       const sectionCarte = (carte.dataset.section || carte.dataset.categorie || "").toLowerCase();
       const sousCarte = (carte.dataset.sous || "").toLowerCase();
       const bonneSection = sectionCarte === String(section).toLowerCase();
       const bonneSous = filtre === "tout" || sousCarte === String(filtre).toLowerCase();
-
-      // On ne touche que aux cartes de cette section, les autres sections, on ne les touche pas
-      if(bonneSection){
-        carte.style.display = bonneSous ? "flex" : "none";
-      }
+      if(bonneSection) carte.style.display = bonneSous ? "flex" : "none";
     });
-
-    // On change la description, on la garde, comme avant
     afficherDescription(section, filtre);
   });
 });
 
-// Au début, on affiche "Tout" pour chaque section
 afficherDescription("chaussures", "tout");
 afficherDescription("accessoires", "tout");
+afficherDescription("polos", "tout");
+afficherDescription("tricots", "tout");
+afficherDescription("hauts", "tout");
+afficherDescription("bas", "tout");
+afficherDescription("costumes", "tout");
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
