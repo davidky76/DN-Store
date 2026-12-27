@@ -30,7 +30,9 @@
       
           <!-- DROITE : actions -->
           <div class="header-action">
-            <a href="produits.html">Produits</a>
+            <a href="produits.html">DN SHOP
+              <b id="header-produits-badge" class="badge-new" style="display: none;"></b>
+            </a>
             <button id="btn-search-open" type="button" class="btn-search" aria-label="Rechercher">
               <svg class="icon-search" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="7"></circle>
@@ -98,7 +100,7 @@
               <div class="category-head">
                 <div class="category-head-top">
                   <div>
-                    <span class="cat-kicker">>COLLECTION HOMME • ÉDITION 2026</span>
+                    <span class="cat-kicker">>COLLECTION HOMME • ÉDITION 2027</span>
                     <h2 id="titre-polos">NOS POLOS</h2>
                   </div>
                   <span class="badge-taille" id="prix-polos">Dès 5$ à 12$</span>
@@ -417,23 +419,27 @@
             </section>
 
             <section id="accessoires" class="products-category">
+              <!-- ===== 1 SEULE GRANDE AFFICHE, elle change toute seule ===== -->
               <div class="category-head">
-                <div class="top-categorie-sections">
-                  <div class="category-head-top">
-                  <div><span class="cat-kicker">ACCESSOIRES • LUXE ADORABLE</span><h2>ACCESSOIRES</h2></div>
-                  <span class="badge-taille">Cravates • Montres • Ceintures</span>
+                <div class="category-head-top">
+                  <div>
+                    <span class="cat-kicker">ACCESSOIRES • LUXE ADORABLE</span>
+                    <h2 id="titre-accessoires">ACCESSOIRES</h2>
+                  </div>
+                  <span class="badge-taille" id="prix-accessoires">Dès 5$ à 35$</span>
                 </div>
-                <p class="category-desc">Les detailles fait l'homme. Cravates soyeuses, montre style Rolex - Hublot, ceintures cuir et portefeuilles, Pour passer de simple à distingué.</p>
-                </div>
-                <div class="sub-filtres">
+                <p class="category-desc" id="desc-accessoires">Sneakers, mocassins, derbies et sandales. Tout ce qu'il faut pour marcher, travailler et sortir, avec style et sans se ruiner.</p>
+                <div class="desc-tags" id="tags-accessoires"></div>
+              </div>
+
+              <!-- ===== BOUTONS AUTONOMES, en dessous de l'affiche ===== -->
+              <div class="sub-filtres">
                   <button class="sub-btn active" data-filtre-sous="tout" data-section="accessoires">Tout</button>
                   <button class="sub-btn" data-filtre-sous="cravates" data-section="accessoires">Cravates</button>
                   <button class="sub-btn" data-filtre-sous="casquettes" data-section="accessoires">Casquettes</button>
                   <button class="sub-btn" data-filtre-sous="sacs" data-section="accessoires">Sacs</button>
                   <button class="sub-btn" data-filtre-sous="montres" data-section="accessoires">Montres</button>
                   <button class="sub-btn" data-filtre-sous="ceintures" data-section="accessoires">Ceintures</button>
-                </div>
-                <div id="desc-accessoires" class="desc-sous-section"></div>
               </div>
                 <div class="products-grid">
                     <article class="product-cart" id="chapeau" data-categorie="standard" data-sous="casquettes" data-section="accessoires">
@@ -505,7 +511,7 @@
                     </ul>
                     <p class="footer-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Marché central, BUTEMBO🛍</p>
             </section>
-                <p id="copiright">© 2026 DN Store. Tout droits réservés.</p>
+                <p id="copiright">© 2027 DN Store. Tout droits réservés.</p>
         </footer>
 
         <!-- BOTTOM NAV FIXE PRO DN STORE - AVEC SVG -->
@@ -799,7 +805,7 @@ const DESCRIPTIONS = {
   },
   accessoires: {
     tout: { titre: "Nos accessoires", texte: "La touche finale qui change tout. Cravates, ceintures, casquettes, sacs et montres pour compléter ton look DN-Store.", prix: "Dès 3$ à 25$", tags: ["Cravates","Ceintures","Casquettes","Sacs","Montres"] },
-    cravates: { titre: "Cravates • ccessoires", texte: "Cravates élégantes, en satin et soie, nouées à la perfection. La touche finale qui donne du caractère à ton costume, pour le travail ou grandes cérémonies.", prix: "Dès 3$ à 8$", tags: ["Cravates presidentiel","En foulard","Quotidien","Noeud"] },
+    cravates: { titre: "Cravates • accessoires", texte: "Cravates élégantes, en satin et soie, nouées à la perfection. La touche finale qui donne du caractère à ton costume, pour le travail ou grandes cérémonies.", prix: "Dès 3$ à 8$", tags: ["Cravates presidentiel","En foulard","Quotidien","Noeud"] },
     ceintures: { titre: "Ceintures • accessoires", texte: "Cuir véritable et boucles solides. Pour tenir ton pantalon avec classe, du quotidien au costume", prix: "Dès 3$ à 10$", tags: ["Cuir pure","Bleind","Tissage"] },
     casquettes: { titre: "Casquetes • accessoires", texte: "Protège-toi du soleil avec style. Casquettes simples, sport et street, pour tous les jours.", prix: "Dès 3$ à 8$", tags: ["Classique","Sportif","Bob","Bolivar","Bavelot"] },
     sacs: { titre: "Sacs • accessoires", texte: "Sacs à dos, sacoches et pochettes. Pour porter tes affaires avec style, à l'école, au travail, en voyage.", prix: "Dès 10$ à 35$", tags: ["Voyage","Shopping","Cartable","Classique"] },

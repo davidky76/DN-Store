@@ -233,7 +233,55 @@ document.querySelector('a[href="produits.html"]')?.addEventListener('click', ()=
 
 //  FIN DE COMPTEUR DES ARTICLES
 
+// ===== BADGE VERT NOUVEAUTÉS - AVEC SUPABASE =====
+async function majBadgeVertSupabase(){
+  const badgeFooter = document.getElementById("bottom-produits-badge");
+  const badgeHeader = document.getElementById("header-produits-badge");
+  if(!badgeFooter && !badgeHeader) return;
 
+  const derniereVisite = Number(localStorage.getItem("dn_derniere_visite_produits") || 0);
+
+  // Si le client n'est jamais venu, on ne montre pas 50 nouveaux d'un coup, on lui dit "tu as tout vu"
+  if(derniereVisite === 0){
+    localStorage.setItem("dn_derniere_visite_produits", Date.now().toString());
+    return;
+  }
+
+  try{
+    // On demande à Supabase les 20 derniers produits, avec leur date
+    const { data, error } = await supabaseClient
+      .from('produits')
+      .select('created_at')
+      .order('created_at', { ascending: false })
+      .limit(20);
+
+    if(error || !data) return;
+
+    // On compte combien sont plus récents que la dernière visite
+    const nbNouveaux = data.filter(p => new Date(p.created_at).getTime() > derniereVisite).length;
+
+    [badgeFooter, badgeHeader].forEach(b => {
+      if(!b) return;
+      b.textContent = nbNouveaux > 9 ? "9+" : nbNouveaux;
+      b.classList.toggle("show", nbNouveaux > 0);
+    });
+
+  }catch(e){ console.log("Badge vert:", e); }
+}
+
+// On lance sur toutes les pages, sauf sur produits.html où on va d'abord afficher, puis effacer
+majBadgeVertSupabase();
+
+// Sur produits.html seulement : on laisse le client voir 2 secondes, puis on dit "il a vu"
+if(window.location.pathname.includes("produits.html")){
+  setTimeout(() => {
+    localStorage.setItem("dn_derniere_visite_produits", Date.now().toString());
+    majBadgeVertSupabase(); // On re-vérifie, ça va cacher le vert
+  }, 2000);
+}
+
+// Dans admin-produits.html, quand tu ajoutes un produit, tu mets :
+// localStorage.setItem("dn_nouveau_produit", Date.now().toString());
 
 // localStorage.setItem('dn_panier', JSON.stringify([{qte:2}])); puis F5
 // Ou pour vider : localStorage.removeItem('dn_panier')

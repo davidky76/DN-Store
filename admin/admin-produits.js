@@ -242,6 +242,11 @@ async function sauvegarderProduit(produit){
     return false; // <-- ça, c'est important, on dit "ça a échoué"
   }
   await chargerProduits();
+  //==== BADGE vert : Nouveau produit ====
+  // On le met seulement quand c'est un ajout, pas quand c'est une modification
+  if(!idEnCours){
+    localStorage.setItem("dn_dernier_produit_id", produit.id ? produit.id.toString() : Date.now().toString());
+  }
   return true; // <-- ça, c'est "ça a réussi"
 }
 

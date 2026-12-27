@@ -17,13 +17,15 @@
           
               <!-- DROITE : actions -->
               <div class="header-action">
-                <a href="produits.html">Produits</a>
+                <a href="produits.html">DN SHOP
+                  <b id="header-produits-badge" class="badge-new" style="display: none;"></b>
+                </a>
                 <button id="btn-search-open" type="button" class="btn-search" aria-label="Rechercher">
-              <svg class="icon-search" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
-              </svg>
-            </button>
+                  <svg class="icon-search" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                  </svg>
+                </button>
                 <div style="display: flex; gap: 15px;">
                   <a href="wishlist.html" style="text-decoration: none;">🤍 <span id="wishlist-count">0</span></a>
                   <a href="panier.html">🛒 <span id="panier-count">0.00</span> - <span id="panier-total">0 $</span></a>
@@ -132,13 +134,13 @@
             <section class="category polos">
                 <h2 class="titre">Nos polos</h2>
                 <p class="paragraphe">Découvrez nos polos : <strong>classe</strong> <strong>simple</strong> <strong>God quality 👌</strong> disponibles en toute taille, couleur et marque ✔</p>
-                <a href="produits.html#polos" class="btn-voir">Voir les polos ➡</a>
+                <a href="produits.html#polos">Voir les polos ➡</a>
             </section>
 
             <section class="category tricots">
                 <h2 class="titre">Nos tricots</h2>
                 <p class="paragraphe">Restez styler quelque soit le climent. Nos tricots disponibles en toute taille, couleur et marque ✔</p>
-                <a href="produits.html#tricots" class="btn-voir">Voir nos tricots ➡</a>
+                <a href="produits.html#tricots">Voir nos tricots ➡</a>
             </section>
 
             <section class="category haut">
@@ -150,7 +152,7 @@
                         <li>julets</li>
                     </ul>
                 </div>
-                <a href="produits.html#hauts" class="btn-voir">Voir nos haut ➡</a>
+                <a href="produits.html#hauts">Voir nos haut ➡</a>
             </section>
 
             <section class="category bas">
@@ -164,7 +166,7 @@
                         <li>Autre pantalon</li>
                     </ul>
                 </div>
-                <a href="produits.html#bas" class="btn-voir">Voir les bas ➡</a>
+                <a href="produits.html#bas">Voir les bas ➡</a>
             </section>
 
             <section class="category costume">
@@ -176,7 +178,7 @@
                        <li>Qatard</li>
                     </ul>
                 </div>
-                <a href="produits.html#costumes" class="btn-voir">Voir les costume ➡</a>
+                <a href="produits.html#costumes">Voir les costume ➡</a>
             </section>
 
             <section class="category chaussure">
@@ -186,17 +188,19 @@
                     <ul>
                         <li>Chaussures fermer</li>
                         <li>Sandals</li>
+                        <li>Jordan</li>
+                        <li>Louboutin</li>
                     </ul>
                  </div>
-                <a href="produits.html#chaussures" class="btn-voir">Voir nos chaussures ➡</a>
+                <a href="produits.html#chaussures">Voir nos chaussures ➡</a>
             </section>
 
             <section class="category accessoires">
                     <h2 class="titre">Autre Accessoires</h2>
-                    <p>Montre (Rolex)</p>
-                    <p>Chapeaux</p>
-                    <p>Chenettes - Bracelets...</p>
-                    <a href="produits.html#accessoires" class="btn-voir">Voir les accessoires ➡</a>
+                    <p>Montre - Bracelet</p>
+                    <p>Chapeaux </p>
+                    <p>Cravates - Ceintures...</p>
+                    <a href="produits.html#accessoires">Voir les accessoires ➡</a>
             </section>
         </main>
         <div class="avant-footer">
@@ -366,8 +370,7 @@ if(btnOpen && overlay){
     if(e.key==='Escape') overlay.classList.remove('active');
   });
 }
-      </script>
-      <script>
+      
       function goBack(){
         // S'il y a une page avant, on y retourne
         if(window.history.length > 1){
@@ -388,6 +391,44 @@ document.querySelectorAll(".bottom-nav .nav-item").forEach(lien => {
     lien.classList.remove("active");
   }
 });
+
+// ===== BADGES FOOTER + HEADER, un seul cerveau =====
+function majBadges(){
+  // 1. PANIER : nombre d'articles
+  const panier = JSON.parse(localStorage.getItem("dn_panier") || "[]");
+  const nbArticles = panier.reduce((total, p) => total + (p.quantite || 1), 0);
+  const badgePanier = document.getElementById("nombre-articles");
+  if(badgePanier){
+    badgePanier.textContent = nbArticles > 99 ? "99+" : nbArticles;
+    badgePanier.classList.toggle("show", nbArticles > 0);
+  }
+
+  // 2. PRODUITS : nombre de nouveaux produits depuis la dernière visite
+  const dateNouveau = Number(localStorage.getItem("dn_nouveau_produit") || 0);
+  const derniereVisite = Number(localStorage.getItem("dn_derniere_visite_produits") || 0);
+  // Ici, tu comptes tes nouveaux produits. Pour l'instant, on met 1 si il y a du nouveau, tu pourras mettre le vrai nombre après
+  const nbNouveaux = (dateNouveau > derniereVisite && dateNouveau > 0) ? 1 : 0;
+
+  const badgeFooter = document.getElementById("bottom-produits-badge");
+  const badgeHeader = document.getElementById("header-produits-badge");
+  [badgeFooter, badgeHeader].forEach(b => {
+    if(!b) return;
+    b.textContent = nbNouveaux > 99 ? "99+" : nbNouveaux;
+    b.classList.toggle("show", nbNouveaux > 0);
+  });
+}
+
+// On lance à chaque chargement
+majBadges();
+
+// Dans produits.html seulement, quand le client voit les produits, on efface le vert
+if(window.location.pathname.includes("produits.html")){
+  localStorage.setItem("dn_derniere_visite_produits", Date.now().toString());
+  setTimeout(majBadges, 300);
+}
+
+// Dans admin-produits.html, quand tu ajoutes un produit, tu mets :
+// localStorage.setItem("dn_nouveau_produit", Date.now().toString());
       </script>
       <div class="nav-fleches">
           <button onclick="goBack()" title="Retour" aria-label="Retour">
