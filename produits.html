@@ -5,7 +5,6 @@
         <title>Produits - DN Store🛒-</title>
         <link rel="stylesheet" href="style.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <script src="dn.js"></script>
         <style>
         .annonce-arrivage{
           grid-column: 1 / -1;
@@ -523,7 +522,7 @@
   <a href="produits.html" class="nav-item">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 13H4.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
     <span>PRODUITS</span>
-    <b id="bottom-produits-badge" class="badge-new" style="display:none;">0</b>
+    <b id="bottom-produits-badge" class="badge-new"></b>
   </a>
   <a href="panier.html" class="nav-item">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M3 4h2l2.5 11.5a2 2 0 0 0 2 1.5h8.5a2 2 0 0 0 2-1.6L22 7H6"/></svg>
@@ -885,9 +884,6 @@ afficherDescription("hauts", "tout");
 afficherDescription("bas", "tout");
 afficherDescription("costumes", "tout");
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-      <script src="produits-dynamique.js"></script>
 
       <!--petit script pour la touche retour de ransurence du retour dans ume page existante-->
       <script>
@@ -920,5 +916,9 @@ document.querySelectorAll(".bottom-nav .nav-item").forEach(lien => {
             <span>Retour</span>
           </button>
       </div>
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <script src="supabase-config.js"></script>
+      <script src="produits-dynamique.js"></script>
+      <script src="dn.js"></script>
     </body>
 </html>

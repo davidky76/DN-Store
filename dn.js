@@ -196,33 +196,21 @@ function actualiserHeaderDN(){
   let wishSpan = document.getElementById('wishlist-count');
   if(wishSpan) wishSpan.textContent = wishlist.length;
   
-  // Si tu utilises ❤ avec id="total-wishlist"
+ // Si tu utilises ❤️ avec id="total-wishlist"
   let wishSpan2 = document.getElementById('total-wishlist');
   if(wishSpan2) wishSpan2.textContent = wishlist.length;
-}
+
+  // BOTTOM NAV - Compteur Panier RÉEL
+  // On le met DEDANS la fonction, là où totalQte existe encore
+  let bottomPanier = document.getElementById('nombre-articles');
+  if(bottomPanier){
+    bottomPanier.textContent = totalQte;
+    bottomPanier.classList.toggle('show', totalQte > 0);
+  }
+} // <-- La fonction se ferme ICI, après le bottom panier
 
 // Lance au chargement de chaque page
 document.addEventListener('DOMContentLoaded', actualiserHeaderDN);
-
-
-// BOTTOM NAV - Compteur Panier RÉEL
-let bottomPanier = document.getElementById('nombre-articles');
-if(bottomPanier) bottomPanier.textContent = totalQte;
-if(bottomPanier && totalQte > 0) bottomPanier.style.display = 'inline-block';
-if(bottomPanier && totalQte === 0) bottomPanier.style.display = 'none';
-
-// BOTTOM NAV - Badge PRODUITS nouveau
-// Quand tu ajoutes un nouveau produit, fais : localStorage.setItem('dn_nouveaux', 1)
-let nouveaux = parseInt(localStorage.getItem('dn_nouveaux_produits') || 0);
-let prodBadge = document.getElementById('bottom-produits-badge');
-if(prodBadge){
-  if(nouveaux > 0){
-    prodBadge.textContent = nouveaux;
-    prodBadge.style.display = 'inline-block';
-  } else {
-    prodBadge.style.display = 'none';
-  }
-}
 
 
 // Quand il clique sur PRODUITS, on efface le badge

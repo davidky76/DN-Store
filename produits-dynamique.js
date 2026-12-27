@@ -1,3 +1,5 @@
+ const ANCIENNE_VISITE = Number(localStorage.getItem("dn_derniere_visite_produits") || 0);
+ 
  // DN-STORE - Produits dynamiques - Supabase + fallback localStorage
 function getProduitsAdmin(){
   try{ return JSON.parse(localStorage.getItem('dn_produits') || '[]'); }
@@ -67,11 +69,14 @@ function creerArticleAdmin(p){
   const prixUSD = Number(p.prix);
   const prixFC = prixEnFC(prixUSD).toLocaleString();
   const dispo = p.stock === 0 ? '<span style="color:#e63944;font-weight:700">RUPTURE</span>' : p.stock <= 5 ? `<span style="color:#f59e0b;font-weight:700">Plus que ${p.stock} en stock</span>` : `<span style="color:#16a34a">En stock</span>`;
+  const estNouveau = ANCIENNE_VISITE > 0 && p.created_at && new Date(p.created_at).getTime() > ANCIENNE_VISITE;
+  const tagNouveau = estNouveau ? '<span class="tag-nouveau">NOUVEAU</span>' : '';
   return `
-  <article class="product-cart" id="${id}" data-categorie="${normaliserSection(p.categorie)}" data-section="${normaliserSection(p.categorie)}" data-sous="${String(p.sous_categorie || "").toLowerCase()}">
-    <a href="produit.html?id=${id}"><img src="${corrigerPhotoListe(p.image || p.photo)}" alt="${p.nom}" onerror="this.onerror=null;this.src='imgs/default.jpg'"></a>
+  <article class="product-cart ${ estNouveau ? 'est-nouveau' : ''}" id="${id}" data-categorie="${normaliserSection(p.categorie)}" data-section="${normaliserSection(p.categorie)}" data-sous="${String(p.sous_categorie || "").toLowerCase()}">
+    ${tagNouveau}
+  <a href="produit.html?id=${id}"><img src="${corrigerPhotoListe(p.image || p.photo)}" alt="${p.nom}" onerror="this.onerror=null;this.src='imgs/default.jpg'"></a>
     <div class="product-info">
-      <h3>${p.nom} <span style="font-size:11px;background:#f1f3f6;padding:3px 8px;border-radius:20px">NOUVEAU</span></h3>
+      <h3>${p.nom}</h3>
       <p class="desc">${p.description || ''}</p>
       <p style="font-size:12px;">${dispo}</p>
     </div>
