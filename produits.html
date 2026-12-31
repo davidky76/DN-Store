@@ -30,7 +30,7 @@
           <!-- DROITE : actions -->
           <div class="header-action">
             <a href="produits.html">DN SHOP
-              <b id="header-produits-badge" class="badge-new" style="display: none;"></b>
+              <b id="header-produits-badge" class="badge-new"></b>
             </a>
             <button id="btn-search-open" type="button" class="btn-search" aria-label="Rechercher">
               <svg class="icon-search" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -104,7 +104,7 @@
                   </div>
                   <span class="badge-taille" id="prix-polos">Dès 5$ à 12$</span>
                 </div>
-                <p class="category-desc" id="desc-polos">Des polos en coton premium, coupe réguliECHE & PLUIEre et finitions soignées. Idéal pour le quotidien, le bureau ou vos sorties à Butembo. Choisissez votre marque, couleur et taille.</p>
+                <p class="category-desc" id="desc-polos">Des polos en coton premium, coupe régulière & pure et finitions soignées. Idéal pour le quotidien, le bureau ou vos sorties à Butembo. Choisissez votre marque, couleur et taille.</p>
                 <div class="desc-tags" id="tags-polos"></div>
               </div>
 
@@ -537,27 +537,6 @@
 
       <script>
         // RECHERCHE DN STORE - VERSION CLEAN
-const tousLesProduits = [
-  { nom: "Jeans", q: "jeans" }, { nom: "Polo Nike", q: "polo nike" },
-  { nom: "Polo 1977", q: "polo 1977" }, { nom: "Polo de marque", q: "polo de marque" },
-  { nom: "Chemise", q: "chemise" }, { nom: "T-shirt", q: "tshirt" }
-];
-
-const input = document.getElementById('site-search');
-const form = document.getElementById('form-recherche');
-const liveBox = document.getElementById('resultats-live');
-
-if(input){
-  input.addEventListener('input', () => {
-    let q = input.value.toLowerCase().trim();
-    liveBox.innerHTML = '';
-    if(q.length < 2) return;
-    tousLesProduits.filter(p=>p.nom.toLowerCase().includes(q))
-      .forEach(p=>{
-        liveBox.innerHTML += `<a href="produits.html?q=${encodeURIComponent(p.q)}" class="live-item">${p.nom}</a>`;
-      });
-  });
-}
 
 if(form){
   form.addEventListener('submit', (e)=>{
@@ -707,10 +686,13 @@ if(btnOpen && overlay){
       }
     });
 
-    // On cache les sections vides, comme ton ancien code
+    // Cacher les sections / sous sections sans aucun résultat visible
     document.querySelectorAll('.products-category').forEach(sec => {
-      const visibles = [...sec.querySelectorAll('.product-cart')].filter(c => c.style.display !== 'none').length;
-      sec.style.display = visibles === 0 ? 'none' : '';
+      let visibles = 0;
+      sec.querySelectorAll('.product-cart').forEach(card => {
+        if (card.style.display !== 'none') visibles++;
+      });
+      sec.style.display = visibles > 0 ? '': 'none';
     });
 
     header.innerHTML = trouve === 0
@@ -718,9 +700,29 @@ if(btnOpen && overlay){
       : 'Résultats pour "' + q + '" : ' + trouve + ' produit(s)';
   }
 
-  // On attend que ton render() ait créé les cartes
-  window.addEventListener('load', () => setTimeout(filtrer, 300));
-  setTimeout(filtrer, 500);
+  // On attend que toute les sections supabase soient arrivées
+  let dernierNb = -1;
+  let stable = 0;
+  const attendreCartes = setInterval(() => {
+    const nbCartes = document.querySelectorAll('.product-cart').length;
+
+    if (nbCartes > 0 && nbCartes === dernierNb) {
+      stable++;
+    } else {
+      stable = 0;
+      dernierNb = nbCartes;
+    }
+
+    //Stable pendant 3 controles = 600ms sans nouvelle carte = c'est fini
+    if (stable >= 3) {
+      clearInterval(attendreCartes);
+      filtrer();
+    }
+  }, 200);
+
+// Sécurité : au bout de 10s, on filtre quand même
+setTimeout(() => { clearInterval(attendreCartes); filtrer(); }, 10000);
+
 })();
 
 </script>
